@@ -70,6 +70,24 @@ echo "Linking Zed keymap..."
 mkdir -p "$HOME/.config/zed"
 link "$(dirname "$DOTFILES_DIR")/zed/keymap.json" "$HOME/.config/zed/keymap.json"
 
+### Rider keymap
+# Rider must be closed: it rewrites options/linux/keymap.xml on exit.
+echo "Linking Rider keymap..."
+for rider_dir in "$HOME"/.config/JetBrains/Rider*/; do
+    [ -d "$rider_dir" ] || { echo "  No Rider config dir yet — start Rider once, then re-run"; break; }
+    link "$(dirname "$DOTFILES_DIR")/keymaps/rider_keymap.xml" "${rider_dir}keymaps/rider_keymap.xml"
+    keymap_name=$(grep -oP '<keymap[^>]*name="\K[^"]+' "$(dirname "$DOTFILES_DIR")/keymaps/rider_keymap.xml")
+    mkdir -p "${rider_dir}options/linux"
+    cat > "${rider_dir}options/linux/keymap.xml" << EOF
+<application>
+  <component name="KeymapManager">
+    <active_keymap name="$keymap_name" />
+  </component>
+</application>
+EOF
+    echo "  Active keymap set to '$keymap_name' in $rider_dir"
+done
+
 ### Zsh
 echo "Setting up zsh..."
 if ! command -v zsh &>/dev/null; then
