@@ -1,6 +1,7 @@
 [ActivityManager]
 _k_friendly_name=Activity Manager
 switch-to-activity-49656b38-187a-4fb2-aac7-d81c33fa4c96=none,none,Switch to activity "Padrão"
+switch-to-activity-d6083b4a-93a5-4211-b3f0-7770d78c3165=none,none,Switch to activity "Default"
 
 [KDE Keyboard Layout Switcher]
 Switch keyboard layout to English (US, intl., with dead keys)=none,none,Switch keyboard layout to English (US\\, intl.\\, with dead keys)
@@ -196,41 +197,41 @@ Window to Screen 4=none,none,Move Window to Screen 4
 Window to Screen 5=none,none,Move Window to Screen 5
 Window to Screen 6=none,none,Move Window to Screen 6
 Window to Screen 7=none,none,Move Window to Screen 7
-_k_friendly_name=System Settings
+_k_friendly_name=KWin
 disableInputCapture=Meta+Shift+Esc,Meta+Shift+Esc,Disable Active Input Capture
 view_actual_size=Meta+0,Meta+0,Zoom to Actual Size
 view_zoom_in=Meta++\tMeta+=,Meta++\tMeta+=,Zoom In
 view_zoom_out=Meta+-,Meta+-,Zoom Out
 
 [kwin][$InverseAction]
-Cycle Overview Opposite=Cycle Overview
+Cycle Overview=Cycle Overview Opposite
 Decrease Opacity=Increase Opacity
 MoveZoomDown=MoveZoomUp
-MoveZoomLeft=MoveZoomRight
+MoveZoomRight=MoveZoomLeft
 Switch One Desktop Down=Switch One Desktop Up
 Switch One Desktop to the Right=Switch One Desktop to the Left
 Switch Window Down=Switch Window Up
 Switch Window Left=Switch Window Right
-Switch to Next Screen=Switch to Previous Screen
-Switch to Previous Desktop=Switch to Next Desktop
+Switch to Next Desktop=Switch to Previous Desktop
+Switch to Previous Screen=Switch to Next Screen
 Switch to Screen Below=Switch to Screen Above
-Switch to Screen to the Right=Switch to Screen to the Left
-Walk Through Windows=Walk Through Windows (Reverse)
-Walk Through Windows Alternative (Reverse)=Walk Through Windows Alternative
+Switch to Screen to the Left=Switch to Screen to the Right
+Walk Through Windows (Reverse)=Walk Through Windows
+Walk Through Windows Alternative=Walk Through Windows Alternative (Reverse)
 Walk Through Windows of Current Application=Walk Through Windows of Current Application (Reverse)
-Walk Through Windows of Current Application Alternative=Walk Through Windows of Current Application Alternative (Reverse)
-Window One Desktop Down=Window One Desktop Up
+Walk Through Windows of Current Application Alternative (Reverse)=Walk Through Windows of Current Application Alternative
+Window Grow Horizontal=Window Shrink Horizontal
+Window Grow Vertical=Window Shrink Vertical
+Window Lower=Window Raise
+Window One Desktop Up=Window One Desktop Down
 Window One Desktop to the Right=Window One Desktop to the Left
-Window One Screen Up=Window One Screen Down
-Window One Screen to the Right=Window One Screen to the Left
+Window One Screen Down=Window One Screen Up
+Window One Screen to the Left=Window One Screen to the Right
 Window Pack Down=Window Pack Up
 Window Pack Left=Window Pack Right
-Window Raise=Window Lower
-Window Shrink Horizontal=Window Grow Horizontal
-Window Shrink Vertical=Window Grow Vertical
 Window to Previous Desktop=Window to Next Desktop
 Window to Previous Screen=Window to Next Screen
-view_zoom_out=view_zoom_in
+view_zoom_in=view_zoom_out
 
 [mediacontrol]
 _k_friendly_name=Media Controller
