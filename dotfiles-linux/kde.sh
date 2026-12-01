@@ -8,17 +8,23 @@ if [ "$EUID" -eq 0 ]; then
     exit 1
 fi
 
+# Current look. For dark: org.kde.breezedark.desktop / BreezeDark / Papirus / prefer-dark
+LOOK_AND_FEEL="org.fedoraproject.fedoralight.desktop"
+COLOR_SCHEME="BreezeLight"
+ICON_THEME="breeze"
+GTK_COLOR_SCHEME="prefer-light"
+
 UI_FONT="Adwaita Sans"
 MONO_FONT="Adwaita Mono"
 qfont() { echo "$1,$2,-1,5,${3:-400},0,0,0,0,0,0,0,0,0,0,1"; }  # Qt font string: family,size,...,weight
 
-echo "Colours: Breeze Dark + accent from wallpaper..."
-plasma-apply-lookandfeel -a org.kde.breezedark.desktop  # no --resetLayout, so panels are kept
-plasma-apply-colorscheme BreezeDark || true            # exits non-zero if already applied
+echo "Colours: $COLOR_SCHEME + accent from wallpaper..."
+plasma-apply-lookandfeel -a "$LOOK_AND_FEEL"  # no --resetLayout, so panels are kept
+plasma-apply-colorscheme "$COLOR_SCHEME" || true  # exits non-zero if already applied
 kwriteconfig6 --group General --key accentColorFromWallpaper true
 
-echo "Icons: Papirus..."
-/usr/libexec/plasma-changeicons Papirus  # after look-and-feel, which resets icons to Breeze
+echo "Icons: $ICON_THEME..."
+/usr/libexec/plasma-changeicons "$ICON_THEME"  # after look-and-feel, which resets icons
 
 echo "Fonts: $UI_FONT / $MONO_FONT, slight hinting, RGB subpixel..."
 for key in font menuFont toolBarFont; do
@@ -31,10 +37,10 @@ kwriteconfig6 --group General --key XftAntialias true
 kwriteconfig6 --group General --key XftHintStyle hintslight
 kwriteconfig6 --group General --key XftSubPixel rgb
 
-echo "GTK apps (Chrome, Slack): same fonts + dark preference..."
+echo "GTK apps (Chrome, Slack): same fonts + $GTK_COLOR_SCHEME..."
 gsettings set org.gnome.desktop.interface font-name "$UI_FONT 10"
 gsettings set org.gnome.desktop.interface monospace-font-name "$MONO_FONT 10"
-gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+gsettings set org.gnome.desktop.interface color-scheme "$GTK_COLOR_SCHEME"
 
 echo "KWin: blur..."
 kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled true

@@ -85,7 +85,7 @@ Any existing files that would be overwritten are backed up with a `.bak` extensi
 ./kde.sh --panels   # also: translucent panels, clock on every top bar, dock on every screen
 ```
 
-Breeze Dark with the accent colour from the wallpaper, Papirus icons, Adwaita Sans/Mono with slight hinting, blur, and matching GTK fonts so Chrome/Slack fit in. Safe to re-run: it only sets individual keys, and `--panels` only adds docks/clocks that are missing. Log out and back in afterwards.
+Fedora Light / Breeze Light with the accent colour from the wallpaper, Breeze icons, Adwaita Sans/Mono with slight hinting, blur, and matching GTK fonts so Chrome/Slack fit in. Safe to re-run: it only sets individual keys, and `--panels` only adds docks/clocks that are missing. Log out and back in afterwards. To switch to dark, change the four theme variables at the top of `kde.sh`.
 
 ## After setup
 
