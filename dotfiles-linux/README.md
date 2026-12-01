@@ -23,6 +23,8 @@ dotfiles-linux/
 │   ├── .gemrc
 │   ├── .p10k.zsh
 │   └── fastfetch.config.jsonc
+├── espanso/            # base.yml (snippets) + config.yml (settings, Alt+Space search off)
+├── kde/                # kglobalshortcutsrc (KDE global shortcuts) → ~/.config
 ├── konsole/            # Konsole profile + Adwaita colours → ~/.local/share/konsole
 ├── kitty/              # kitty config → ~/.config/kitty
 ├── nvim/               # Neovim config → ~/.config/nvim
@@ -65,6 +67,9 @@ Run as your normal user. This symlinks all configs to their correct locations:
 |---|---|
 | `home/.*` | `~/.gitconfig`, `~/.gitignore`, etc. |
 | `home/fastfetch.config.jsonc` | `~/.config/fastfetch/config.jsonc` |
+| `espanso/base.yml` | `~/.config/espanso/match/base.yml` |
+| `espanso/config.yml` | `~/.config/espanso/config/default.yml` |
+| `kde/kglobalshortcutsrc` | `~/.config/kglobalshortcutsrc` (log out and back in to apply) |
 | `konsole/` | `~/.local/share/konsole/` |
 | `kitty/` | `~/.config/kitty/` |
 | `nvim/` | `~/.config/nvim/` |

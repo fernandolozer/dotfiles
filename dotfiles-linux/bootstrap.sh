@@ -35,8 +35,13 @@ link "$DOTFILES_DIR/kitty/kitty.conf"             "$HOME/.config/kitty/kitty.con
 link "$DOTFILES_DIR/kitty/current-theme.conf"     "$HOME/.config/kitty/current-theme.conf"
 
 ### Espanso
-echo 'Linking espanso base file'
+echo 'Linking espanso base file and config'
 link "$DOTFILES_DIR/espanso/base.yml"                  "$HOME/.config/espanso/match/base.yml"
+link "$DOTFILES_DIR/espanso/config.yml"                "$HOME/.config/espanso/config/default.yml"
+
+### KDE global shortcuts
+echo "Linking KDE global shortcuts..."
+link "$DOTFILES_DIR/kde/kglobalshortcutsrc"       "$HOME/.config/kglobalshortcutsrc"
 
 ### fastfetch
 echo "Linking fastfetch config..."
