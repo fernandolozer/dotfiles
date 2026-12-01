@@ -31,6 +31,10 @@ link "$DOTFILES_DIR/home/.p10k.zsh"               "$HOME/.p10k.zsh"
 echo "Linking Konsole and kitty configs..."
 link "$DOTFILES_DIR/konsole/Adwaita.colorscheme"  "$HOME/.local/share/konsole/Adwaita.colorscheme"
 link "$DOTFILES_DIR/konsole/GNOME.profile"        "$HOME/.local/share/konsole/GNOME.profile"
+if command -v kwriteconfig6 &>/dev/null; then
+    kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile GNOME.profile
+    echo "Konsole default profile: GNOME.profile"
+fi
 link "$DOTFILES_DIR/kitty/kitty.conf"             "$HOME/.config/kitty/kitty.conf"
 link "$DOTFILES_DIR/kitty/current-theme.conf"     "$HOME/.config/kitty/current-theme.conf"
 
