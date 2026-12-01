@@ -8,6 +8,7 @@ Dotfiles and setup scripts for Fedora KDE. Mirrors the organization of `../dotfi
 dotfiles-linux/
 ├── bootstrap.sh        # Symlinks configs to their correct system locations
 ├── deps.sh             # Installs all packages and tools
+├── kde.sh              # KDE Plasma look & feel (theme, fonts, icons, blur, panels)
 ├── exports.sh          # Environment variables (sourced by zshrc.zsh)
 ├── aliases.sh          # Shell aliases (sourced by zshrc.zsh)
 ├── functions.sh        # Shell functions (sourced by zshrc.zsh)
@@ -20,7 +21,10 @@ dotfiles-linux/
 │   ├── .gitattributes
 │   ├── .npmrc
 │   ├── .gemrc
+│   ├── .p10k.zsh
 │   └── fastfetch.config.jsonc
+├── konsole/            # Konsole profile + Adwaita colours → ~/.local/share/konsole
+├── kitty/              # kitty config → ~/.config/kitty
 ├── nvim/               # Neovim config → ~/.config/nvim
 └── yazi/               # Yazi config → ~/.config/yazi
 ```
@@ -61,15 +65,26 @@ Run as your normal user. This symlinks all configs to their correct locations:
 |---|---|
 | `home/.*` | `~/.gitconfig`, `~/.gitignore`, etc. |
 | `home/fastfetch.config.jsonc` | `~/.config/fastfetch/config.jsonc` |
+| `konsole/` | `~/.local/share/konsole/` |
+| `kitty/` | `~/.config/kitty/` |
 | `nvim/` | `~/.config/nvim/` |
 | `yazi/` | `~/.config/yazi/` |
 | `zshrc.zsh` | sourced from `~/.zshrc` |
 
 Any existing files that would be overwritten are backed up with a `.bak` extension first.
 
+### Step 3 — KDE look & feel
+
+```bash
+./kde.sh            # theme, fonts, icons, blur, Konsole default profile
+./kde.sh --panels   # also: translucent panels, clock on every top bar, dock on every screen
+```
+
+Breeze Dark with the accent colour from the wallpaper, Papirus icons, Adwaita Sans/Mono with slight hinting, blur, and matching GTK fonts so Chrome/Slack fit in. Safe to re-run: it only sets individual keys, and `--panels` only adds docks/clocks that are missing. Log out and back in afterwards.
+
 ## After setup
 
-Open a new terminal. Your zsh prompt will load `powerlevel10k`. If the font looks broken, set the terminal font to **MesloLGM Nerd Font** in your terminal's settings (it is installed under `~/.local/share/fonts/MesloLGM`).
+Open a new terminal. Your zsh prompt will load `powerlevel10k`. Konsole uses the `GNOME` profile (Adwaita Mono); prompt icons fall back to the Nerd Font. If they show as boxes, set the profile font to **MesloLGM Nerd Font** (installed under `~/.local/share/fonts/MesloLGM`).
 
 To update everything at once:
 

@@ -111,7 +111,10 @@ sudo dnf install -y --skip-broken \
     make \
     nodejs \
     npm \
-    flatpak
+    flatpak \
+    papirus-icon-theme \
+    adwaita-sans-fonts \
+    adwaita-mono-fonts
 
 # GUI apps — each optional; a missing repo from above won't break these others
 for pkg in brave-browser celluloid bottles flatseal joplin; do

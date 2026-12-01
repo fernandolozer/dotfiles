@@ -25,6 +25,14 @@ link "$DOTFILES_DIR/home/.gitignore"              "$HOME/.gitignore"
 link "$DOTFILES_DIR/home/.gitattributes"          "$HOME/.gitattributes"
 link "$DOTFILES_DIR/home/.npmrc"                  "$HOME/.npmrc"
 link "$DOTFILES_DIR/home/.gemrc"                  "$HOME/.gemrc"
+link "$DOTFILES_DIR/home/.p10k.zsh"               "$HOME/.p10k.zsh"
+
+### Terminals
+echo "Linking Konsole and kitty configs..."
+link "$DOTFILES_DIR/konsole/Adwaita.colorscheme"  "$HOME/.local/share/konsole/Adwaita.colorscheme"
+link "$DOTFILES_DIR/konsole/GNOME.profile"        "$HOME/.local/share/konsole/GNOME.profile"
+link "$DOTFILES_DIR/kitty/kitty.conf"             "$HOME/.config/kitty/kitty.conf"
+link "$DOTFILES_DIR/kitty/current-theme.conf"     "$HOME/.config/kitty/current-theme.conf"
 
 ### Espanso
 echo 'Linking espanso base file'
