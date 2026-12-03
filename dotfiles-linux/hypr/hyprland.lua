@@ -1,0 +1,196 @@
+-- Hyprland 0.57 config, Omarchy-style (Kanagawa colours, flat look, Waybar on top).
+-- Original default config backed up as hyprland.lua.bak-default.
+-- Press SUPER + K to see every shortcut.
+
+---------------- MONITORS ----------------
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+
+-- Workspaces 1-5 on DP-1, 6-10 on HDMI-A-1
+for i = 1, 10 do
+    hl.workspace_rule({ workspace = tostring(i), monitor = i <= 5 and "DP-1" or "HDMI-A-1", default = (i == 1 or i == 6) })
+end
+
+---------------- PROGRAMS ----------------
+local terminal    = "kitty"
+local fileManager = "dolphin"
+local browser     = "google-chrome"
+local menu        = "fuzzel"
+local scripts     = os.getenv("HOME") .. "/.config/hypr/scripts"
+
+---------------- AUTOSTART ----------------
+hl.on("hyprland.start", function()
+    hl.exec_cmd("waybar")
+    hl.exec_cmd("mako")
+    hl.exec_cmd("hypridle")
+    hl.exec_cmd("systemctl --user start hyprpolkitagent")
+    hl.exec_cmd("nm-applet --indicator")
+    hl.exec_cmd("blueman-applet")
+    hl.exec_cmd("wl-paste --watch cliphist store")
+    hl.exec_cmd("flatpak run com.slack.Slack")
+    hl.exec_cmd(browser)
+    hl.exec_cmd("firefox")
+    hl.exec_cmd(terminal)
+end)
+
+---------------- ENVIRONMENT ----------------
+hl.env("XCURSOR_SIZE", "24")
+hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME", "Adwaita")
+hl.env("HYPRCURSOR_THEME", "Adwaita")
+hl.env("QT_QPA_PLATFORM", "wayland;xcb")
+hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+
+---------------- LOOK AND FEEL ----------------
+hl.config({
+    general = {
+        gaps_in     = 5,
+        gaps_out    = 10,
+        border_size = 2,
+        col = {
+            active_border   = { colors = { "rgba(7e9cd8ee)", "rgba(957fb8ee)" }, angle = 45 },
+            inactive_border = "rgba(54546daa)",
+        },
+        resize_on_border = true,
+        allow_tearing    = false,
+        layout           = "dwindle",
+    },
+    decoration = {
+        rounding         = 0,
+        active_opacity   = 1.0,
+        inactive_opacity = 0.95,
+        shadow = { enabled = true, range = 4, render_power = 3, color = 0xee1a1a1a },
+        blur   = { enabled = true, size = 3, passes = 2, vibrancy = 0.1696 },
+    },
+    animations = { enabled = true },
+    dwindle    = { preserve_split = true },
+    master     = { new_status = "master" },
+    misc = {
+        force_default_wallpaper  = 0,
+        disable_hyprland_logo    = true,
+        disable_splash_rendering = true,
+        background_color         = 0xff1f1f28, -- Kanagawa sumiInk1; add hyprpaper later for an image
+        focus_on_activate        = true,
+    },
+    binds  = { workspace_back_and_forth = true },
+    layers = { allow_new_top_layers_over_existing_fullscreen = true },
+    cursor = { no_hardware_cursors = true },
+    input = {
+        kb_layout    = "us",
+        follow_mouse = 1,
+        sensitivity  = 0,
+        repeat_rate  = 40,
+        repeat_delay = 250,
+        natural_scroll = true,
+        touchpad = { natural_scroll = true },
+    },
+})
+
+hl.curve("easeOutQuint", { type = "bezier", points = { {0.23, 1},  {0.32, 1} } })
+hl.curve("linear",       { type = "bezier", points = { {0, 0},     {1, 1} } })
+hl.curve("almostLinear", { type = "bezier", points = { {0.5, 0.5}, {0.75, 1} } })
+hl.curve("quick",        { type = "bezier", points = { {0.15, 0},  {0.1, 1} } })
+hl.curve("easy",         { type = "spring", mass = 1, stiffness = 238.1191, damping = 24.21279333 })
+
+hl.animation({ leaf = "global",     enabled = true, speed = 10,   bezier = "default" })
+hl.animation({ leaf = "border",     enabled = true, speed = 5.39, bezier = "easeOutQuint" })
+hl.animation({ leaf = "windows",    enabled = true, speed = 4.79, spring = "easy" })
+hl.animation({ leaf = "windowsIn",  enabled = true, speed = 4.1,  spring = "easy",   style = "popin 87%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.49, bezier = "linear", style = "popin 87%" })
+hl.animation({ leaf = "fade",       enabled = true, speed = 3.03, bezier = "quick" })
+hl.animation({ leaf = "layers",     enabled = true, speed = 3.81, bezier = "easeOutQuint" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almostLinear", style = "slide" })
+
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+
+---------------- KEYBINDINGS ----------------
+local M = "SUPER"
+local run = hl.dsp.exec_cmd
+local function bind(keys, dsp, desc, opts)
+    opts = opts or {}
+    opts.description = desc
+    hl.bind(keys, dsp, opts)
+end
+
+-- Apps
+bind(M .. " + RETURN",    run(terminal),    "Terminal")
+bind(M .. " + SPACE",     run(menu),        "App launcher")
+bind(M .. " + B",         run(browser),     "Browser")
+bind(M .. " + E",         run(fileManager), "File manager")
+bind(M .. " + K",         run(scripts .. "/keybinds.sh"), "Show shortcuts")
+bind(M .. " + CTRL + V",  run("cliphist list | fuzzel --dmenu --prompt 'clip  ' | cliphist decode | wl-copy"), "Clipboard history")
+bind(M .. " + SHIFT + T", run(terminal .. " -e btop"), "System monitor (btop)")
+
+-- Session
+bind(M .. " + ESCAPE",    run(scripts .. "/power-menu.sh"), "Power menu")
+bind(M .. " + CTRL + L",  run("loginctl lock-session"),     "Lock screen")
+bind(M .. " + SHIFT + R", hl.dsp.reload_config(),           "Reload Hyprland config")
+bind(M .. " + SHIFT + B", run("pkill waybar; waybar"),      "Restart Waybar")
+
+-- Windows
+bind(M .. " + W", hl.dsp.window.close(),                           "Close window")
+bind(M .. " + F", hl.dsp.window.fullscreen(),                      "Fullscreen")
+bind(M .. " + M", hl.dsp.window.fullscreen({ mode = "maximized" }), "Maximize (keep bar/gaps)")
+bind(M .. " + T", hl.dsp.window.float({ action = "toggle" }),      "Toggle floating")
+bind(M .. " + J", hl.dsp.layout("togglesplit"),                    "Toggle split direction")
+bind(M .. " + P", hl.dsp.window.pseudo(),                          "Pseudo-tile")
+bind(M .. " + O", hl.dsp.window.pin(),                             "Pin floating window")
+bind(M .. " + G", hl.dsp.group.toggle(),                           "Toggle window group (tabs)")
+
+for key, dir in pairs({ left = "left", right = "right", up = "up", down = "down", h = "left", l = "right" }) do
+    bind(M .. " + " .. key,         hl.dsp.focus({ direction = dir }),       "Focus " .. dir)
+    bind(M .. " + SHIFT + " .. key, hl.dsp.window.swap({ direction = dir }), "Swap window " .. dir)
+end
+
+bind(M .. " + MINUS",         hl.dsp.window.resize({ x = -60, y = 0,   relative = true }), "Shrink width",  { repeating = true })
+bind(M .. " + EQUAL",         hl.dsp.window.resize({ x = 60,  y = 0,   relative = true }), "Grow width",    { repeating = true })
+bind(M .. " + SHIFT + MINUS", hl.dsp.window.resize({ x = 0,   y = -60, relative = true }), "Shrink height", { repeating = true })
+bind(M .. " + SHIFT + EQUAL", hl.dsp.window.resize({ x = 0,   y = 60,  relative = true }), "Grow height",   { repeating = true })
+
+hl.bind(M .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true, description = "Drag window" })
+hl.bind(M .. " + mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Resize window" })
+
+-- Workspaces
+for i = 1, 10 do
+    local key = i % 10
+    bind(M .. " + " .. key,         hl.dsp.focus({ workspace = i }),       "Go to workspace " .. i)
+    bind(M .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }), "Move window to workspace " .. i)
+end
+bind(M .. " + TAB",         hl.dsp.focus({ workspace = "e+1" }),                   "Next workspace")
+bind(M .. " + SHIFT + TAB", hl.dsp.focus({ workspace = "e-1" }),                   "Previous workspace")
+bind(M .. " + S",           hl.dsp.workspace.toggle_special("scratch"),            "Toggle scratchpad")
+bind(M .. " + SHIFT + S",   hl.dsp.window.move({ workspace = "special:scratch" }), "Send window to scratchpad")
+hl.bind(M .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(M .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+
+-- Screenshots (saved to ~/Pictures/Screenshots and copied to clipboard)
+local shot = "mkdir -p ~/Pictures/Screenshots && f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png && "
+bind("PRINT",         run(shot .. "grim -g \"$(slurp)\" \"$f\" && wl-copy < \"$f\" && notify-send Screenshot \"$f\""), "Screenshot region")
+bind("SHIFT + PRINT", run(shot .. "grim \"$f\" && wl-copy < \"$f\" && notify-send Screenshot \"$f\""),                 "Screenshot full screen")
+
+-- Media / hardware keys
+local L = { locked = true, repeating = true }
+bind("XF86AudioRaiseVolume",  run("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), "Volume up",       L)
+bind("XF86AudioLowerVolume",  run("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      "Volume down",     L)
+bind("XF86AudioMute",         run("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     "Mute",            { locked = true })
+bind("XF86AudioMicMute",      run("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   "Mute mic",        { locked = true })
+bind("XF86MonBrightnessUp",   run("brightnessctl -e4 -n2 set 5%+"),                  "Brightness up",   L)
+bind("XF86MonBrightnessDown", run("brightnessctl -e4 -n2 set 5%-"),                  "Brightness down", L)
+bind("XF86AudioNext",  run("playerctl next"),       "Next track",     { locked = true })
+bind("XF86AudioPrev",  run("playerctl previous"),   "Previous track", { locked = true })
+bind("XF86AudioPlay",  run("playerctl play-pause"), "Play/pause",     { locked = true })
+bind("XF86AudioPause", run("playerctl play-pause"), "Play/pause",     { locked = true })
+
+---------------- RULES ----------------
+hl.window_rule({ name = "suppress-maximize", match = { class = ".*" }, suppress_event = "maximize" })
+hl.window_rule({
+    name  = "fix-xwayland-drags",
+    match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false },
+    no_focus = true,
+})
+hl.window_rule({
+    name  = "float-utilities",
+    match = { class = "^(org.pulseaudio.pavucontrol|blueman-manager|nm-connection-editor|org.gnome.Calculator)$" },
+    float = true, size = "900 600", center = true,
+})
+hl.layer_rule({ name = "blur-waybar",   match = { namespace = "waybar" },   blur = true })
+hl.layer_rule({ name = "blur-launcher", match = { namespace = "launcher" }, blur = true })

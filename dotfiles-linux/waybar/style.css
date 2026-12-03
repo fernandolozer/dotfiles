@@ -1,0 +1,56 @@
+/* Kanagawa (wave) */
+@define-color bg      #1f1f28;
+@define-color bg-alt  #2a2a37;
+@define-color fg      #dcd7ba;
+@define-color dim     #727169;
+@define-color blue    #7e9cd8;
+@define-color violet  #957fb8;
+@define-color green   #98bb6c;
+@define-color yellow  #e6c384;
+@define-color orange  #ffa066;
+@define-color red     #e46876;
+
+* {
+  font-family: "MesloLGSDZ Nerd Font Propo", sans-serif;
+  font-size: 13px;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background: alpha(@bg, 0.92);
+  color: @fg;
+}
+
+#custom-logo { color: @blue; padding: 0 12px 0 14px; font-size: 15px; }
+
+#workspaces button {
+  color: @dim;
+  padding: 0 7px;
+  background: transparent;
+}
+#workspaces button.empty  { color: alpha(@dim, 0.5); }
+#workspaces button.active { color: @yellow; box-shadow: inset 0 -2px @yellow; }
+#workspaces button.urgent { color: @red; }
+#workspaces button:hover  { background: @bg-alt; color: @fg; }
+
+#window { color: @dim; padding-left: 12px; }
+#clock  { color: @fg; font-weight: bold; }
+
+#cpu, #memory, #temperature, #disk, #network, #bluetooth, #pulseaudio, #battery, #tray {
+  padding: 0 9px;
+}
+#cpu         { color: @blue; }
+#memory      { color: @violet; }
+#temperature { color: @orange; }
+#disk        { color: @green; }
+#network, #bluetooth { color: @fg; }
+#pulseaudio  { color: @yellow; }
+#battery     { color: @green; padding-right: 12px; }
+
+#cpu.warning, #memory.warning, #battery.warning { color: @orange; }
+#cpu.critical, #memory.critical, #battery.critical, #temperature.critical, #network.disconnected { color: @red; }
+
+tooltip { background: @bg; border: 1px solid @blue; }
+tooltip label { color: @fg; }

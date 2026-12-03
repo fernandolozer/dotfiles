@@ -9,6 +9,7 @@ dotfiles-linux/
 ├── bootstrap.sh        # Symlinks configs to their correct system locations
 ├── deps.sh             # Installs all packages and tools
 ├── kde.sh              # KDE Plasma look & feel (theme, fonts, icons, blur, panels)
+├── hyprland.sh         # Installs Hyprland + Waybar, Mako, Fuzzel, etc. (COPR lionheartp/Hyprland)
 ├── exports.sh          # Environment variables (sourced by zshrc.zsh)
 ├── aliases.sh          # Shell aliases (sourced by zshrc.zsh)
 ├── functions.sh        # Shell functions (sourced by zshrc.zsh)
@@ -25,6 +26,10 @@ dotfiles-linux/
 │   └── fastfetch.config.jsonc
 ├── espanso/            # base.yml (snippets) + config.yml (settings, Alt+Space search off)
 ├── kde/                # kglobalshortcutsrc (KDE global shortcuts) → ~/.config
+├── hypr/               # hyprland.lua, hypridle, hyprlock, scripts/ → ~/.config/hypr
+├── waybar/             # Waybar bar config + style → ~/.config/waybar
+├── mako/               # Notification daemon config → ~/.config/mako
+├── fuzzel/             # App launcher config → ~/.config/fuzzel
 ├── konsole/            # Konsole profile + Adwaita colours → ~/.local/share/konsole
 ├── kitty/              # kitty config → ~/.config/kitty
 ├── nvim/               # Neovim config → ~/.config/nvim
@@ -72,6 +77,8 @@ Run as your normal user. This symlinks all configs to their correct locations:
 | `kde/kglobalshortcutsrc` | `~/.config/kglobalshortcutsrc` (log out and back in to apply) |
 | `konsole/` | `~/.local/share/konsole/` |
 | `kitty/` | `~/.config/kitty/` |
+| `hypr/` | `~/.config/hypr/` (`hyprland.lua`, `hypridle.conf`, `hyprlock.conf`, `scripts/`) |
+| `waybar/`, `mako/`, `fuzzel/` | `~/.config/<name>/` |
 | `nvim/` | `~/.config/nvim/` |
 | `yazi/` | `~/.config/yazi/` |
 | `zshrc.zsh` | sourced from `~/.zshrc` |
@@ -85,7 +92,16 @@ Any existing files that would be overwritten are backed up with a `.bak` extensi
 ./kde.sh --panels   # also: translucent panels, clock on every top bar, dock on every screen
 ```
 
-Fedora Light / Breeze Light with the accent colour from the wallpaper, Breeze icons, Adwaita Sans/Mono with slight hinting, blur, and matching GTK fonts so Chrome/Slack fit in. Safe to re-run: it only sets individual keys, and `--panels` only adds docks/clocks that are missing. Log out and back in afterwards. To switch to dark, change the four theme variables at the top of `kde.sh`.
+Fedora Light / Breeze Light with the accent colour from the wallpaper, Papirus icons, Adwaita Sans/Mono with slight hinting, blur, and matching GTK fonts so Chrome/Slack fit in. Safe to re-run: it only sets individual keys, and `--panels` only adds docks/clocks that are missing. Log out and back in afterwards. To switch to dark, change the four theme variables at the top of `kde.sh`.
+
+### Step 4 (optional) — Hyprland
+
+```bash
+./hyprland.sh       # enables COPR lionheartp/Hyprland, installs Hyprland + bar, notifications, launcher, lock/idle, screenshot tools
+./bootstrap.sh      # (re)link hypr/, waybar/, mako/, fuzzel/
+```
+
+Hyprland 0.57+ uses a **Lua** config (`hypr/hyprland.lua`), so Fedora's own (older) package won't read it — hence the COPR. Log out and pick **Hyprland** on the login screen; KDE stays available. Press `SUPER + K` for all shortcuts. On login it autostarts Waybar, Mako, hypridle, the polkit agent, tray applets, clipboard history, then Slack, Chrome, Firefox and kitty (edit the `AUTOSTART` block in `hyprland.lua`).
 
 ## After setup
 

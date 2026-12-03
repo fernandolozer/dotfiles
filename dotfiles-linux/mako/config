@@ -1,0 +1,16 @@
+font=MesloLGSDZ Nerd Font Propo 11
+anchor=top-right
+margin=12
+padding=12
+width=360
+border-size=2
+border-radius=0
+default-timeout=5000
+background-color=#1f1f28f2
+text-color=#dcd7ba
+border-color=#7e9cd8
+progress-color=over #2d4f67
+
+[urgency=high]
+border-color=#e46876
+default-timeout=0

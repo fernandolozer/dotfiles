@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Installs Hyprland (0.57+, Lua config) and everything hypr/hyprland.lua calls.
+# Run after deps.sh (kitty, firefox, Slack flatpak), then ./bootstrap.sh to link the configs.
+# Afterwards log out and pick "Hyprland" on the login screen.
+set -euo pipefail
+
+if [ "$EUID" -eq 0 ]; then
+    echo "Run this script as your normal user, not root."
+    exit 1
+fi
+
+echo "Enabling the Hyprland COPR (Fedora's own hyprland is too old for the Lua config)..."
+sudo dnf copr enable -y lionheartp/Hyprland
+
+echo "Installing Hyprland and its desktop pieces..."
+sudo dnf install -y \
+    hyprland hyprpolkitagent hypridle hyprlock hyprland-guiutils xdg-desktop-portal-hyprland \
+    waybar mako fuzzel kitty dolphin \
+    network-manager-applet blueman pavucontrol libnotify \
+    grim slurp wl-clipboard cliphist \
+    brightnessctl playerctl wireplumber jq
+
+echo ""
+echo "Hyprland installed. Run ./bootstrap.sh to link the configs, then log out and pick Hyprland."

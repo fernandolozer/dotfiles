@@ -14,7 +14,7 @@ link() {
     fi
 
     mkdir -p "$(dirname "$dest")"
-    ln -sf "$src" "$dest"
+    ln -sfn "$src" "$dest"  # -n: on re-run, replace a dir symlink instead of linking inside it
     echo "Linked: $dest -> $src"
 }
 
@@ -46,6 +46,17 @@ link "$DOTFILES_DIR/espanso/config.yml"                "$HOME/.config/espanso/co
 ### KDE global shortcuts
 echo "Linking KDE global shortcuts..."
 link "$DOTFILES_DIR/kde/kglobalshortcutsrc"       "$HOME/.config/kglobalshortcutsrc"
+
+### Hyprland (+ Waybar, Mako, Fuzzel)
+echo "Linking Hyprland configs..."
+link "$DOTFILES_DIR/hypr/hyprland.lua"            "$HOME/.config/hypr/hyprland.lua"
+link "$DOTFILES_DIR/hypr/hypridle.conf"           "$HOME/.config/hypr/hypridle.conf"
+link "$DOTFILES_DIR/hypr/hyprlock.conf"           "$HOME/.config/hypr/hyprlock.conf"
+link "$DOTFILES_DIR/hypr/scripts"                 "$HOME/.config/hypr/scripts"
+link "$DOTFILES_DIR/waybar/config.jsonc"          "$HOME/.config/waybar/config.jsonc"
+link "$DOTFILES_DIR/waybar/style.css"             "$HOME/.config/waybar/style.css"
+link "$DOTFILES_DIR/mako/config"                  "$HOME/.config/mako/config"
+link "$DOTFILES_DIR/fuzzel/fuzzel.ini"            "$HOME/.config/fuzzel/fuzzel.ini"
 
 ### fastfetch
 echo "Linking fastfetch config..."
