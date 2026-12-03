@@ -4,15 +4,19 @@
 
 ---------------- MONITORS ----------------
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
--- Layout saved by nwg-displays (per machine, not in the repo) overrides the default above.
-local monitors = os.getenv("HOME") .. "/.config/hypr/monitors.lua"
-local f = io.open(monitors)
-if f then f:close(); dofile(monitors) end
 
--- Workspaces 1-5 on DP-1, 6-10 on HDMI-A-1
-for i = 1, 10 do
-    hl.workspace_rule({ workspace = tostring(i), monitor = i <= 5 and "DP-1" or "HDMI-A-1", default = (i == 1 or i == 6) })
+local function load_if_exists(path)
+    local f = io.open(path)
+    if f then f:close(); dofile(path) end
 end
+
+-- Per-machine settings (monitors, workspace rules...) in hypr/hosts/<hostname>.lua.
+local p = io.popen("uname -n")
+local host = p and p:read("*l") or ""
+if p then p:close() end
+load_if_exists(os.getenv("HOME") .. "/.config/hypr/hosts/" .. host .. ".lua")
+-- Layout saved by nwg-displays (per machine, not in the repo) overrides everything above.
+load_if_exists(os.getenv("HOME") .. "/.config/hypr/monitors.lua")
 
 ---------------- PROGRAMS ----------------
 local terminal    = "kitty"
