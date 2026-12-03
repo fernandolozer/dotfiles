@@ -21,9 +21,14 @@ local browser     = "google-chrome"
 local menu        = "fuzzel"
 local scripts     = os.getenv("HOME") .. "/.config/hypr/scripts"
 
+-- Theme colours from hypr/scripts/theme.sh (SUPER+SHIFT+Y); Kanagawa if none was applied yet.
+local theme = { bg = "1f1f28", bg_alt = "2a2a37", fg = "dcd7ba", yellow = "e6c384", orange = "ffa066" }
+local ok, t = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/theme/colors.lua")
+if ok and type(t) == "table" then theme = t end
+
 ---------------- AUTOSTART ----------------
 hl.on("hyprland.start", function()
-    hl.exec_cmd(scripts .. "/gtk-dark.sh")                 -- dark theme for Chrome/Slack/GTK apps
+    hl.exec_cmd(scripts .. "/theme.sh --apply")            -- current theme: GTK dark/light for Chrome/Slack, app colours
     hl.exec_cmd("waybar")
     hl.exec_cmd("mako")
     hl.exec_cmd("hypridle")
@@ -52,12 +57,12 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 ---------------- LOOK AND FEEL ----------------
 hl.config({
     general = {
-        gaps_in     = 5,
-        gaps_out    = 10,
+        gaps_in     = 3,
+        gaps_out    = 5,
         border_size = 3,
         col = {
-            active_border   = { colors = { "rgba(e6c384ff)", "rgba(ffa066ff)" }, angle = 45 }, -- bright yellow→orange
-            inactive_border = "rgba(2a2a3788)", -- near-background, so the active one pops
+            active_border   = { colors = { "rgba(" .. theme.yellow .. "ff)", "rgba(" .. theme.orange .. "ff)" }, angle = 45 }, -- bright yellow→orange
+            inactive_border = "rgba(" .. theme.bg_alt .. "88)", -- near-background, so the active one pops
         },
         resize_on_border = true,
         allow_tearing    = false,
@@ -77,7 +82,7 @@ hl.config({
         force_default_wallpaper  = 0,
         disable_hyprland_logo    = true,
         disable_splash_rendering = true,
-        background_color         = 0xff1f1f28, -- Kanagawa sumiInk1; shown until hyprpaper draws the wallpaper
+        background_color         = tonumber("ff" .. theme.bg, 16), -- shown until hyprpaper draws the wallpaper
         focus_on_activate        = true,
     },
     binds  = { workspace_back_and_forth = true },
@@ -127,6 +132,7 @@ bind(M .. " + B",         run(browser),     "Browser")
 bind(M .. " + E",         run(fileManager), "File manager")
 bind(M .. " + SHIFT + C", run("hyprpicker -a -n"), "Colour picker (copies hex)")
 bind(M .. " + SHIFT + W", run(scripts .. "/wallpaper.sh"), "Wallpaper picker")
+bind(M .. " + SHIFT + Y", run(scripts .. "/theme.sh"), "Theme picker")
 bind(M .. " + K",         run(scripts .. "/keybinds.sh"), "Show shortcuts")
 bind("ALT + TAB",         run(scripts .. "/window-switcher.sh"), "Switch to any window (jumps to its workspace)")
 bind(M .. " + CTRL + V",  run(scripts .. "/clipboard.sh"), "Clipboard history (with image thumbnails)")

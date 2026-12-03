@@ -18,7 +18,7 @@ sudo dnf install -y \
     hyprland hyprpolkitagent hypridle hyprlock hyprland-guiutils xdg-desktop-portal-hyprland \
     waybar mako fuzzel kitty dolphin \
     network-manager-applet blueman pavucontrol libnotify \
-    grim slurp satty wl-clipboard cliphist \
+    grim slurp satty wl-clipboard cliphist ImageMagick \
     brightnessctl playerctl wireplumber jq \
     hyprpaper hyprsunset hyprpicker SwayOSD udiskie wtype kooha nwg-displays nwg-look
 

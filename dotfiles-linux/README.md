@@ -10,6 +10,7 @@ dotfiles-linux/
 ├── deps.sh             # Installs all packages and tools
 ├── kde.sh              # KDE Plasma look & feel (theme, fonts, icons, blur, panels)
 ├── hyprland.sh         # Installs Hyprland + Waybar, Mako, Fuzzel, etc. (COPR lionheartp/Hyprland)
+├── themes/             # Colour themes for Hyprland, one palette per file (SUPER + SHIFT + Y)
 ├── exports.sh          # Environment variables (sourced by zshrc.zsh)
 ├── aliases.sh          # Shell aliases (sourced by zshrc.zsh)
 ├── functions.sh        # Shell functions (sourced by zshrc.zsh)
@@ -101,7 +102,7 @@ Fedora Light / Breeze Light with the accent colour from the wallpaper, Papirus i
 ./bootstrap.sh      # (re)link hypr/, waybar/, mako/, fuzzel/
 ```
 
-Hyprland 0.57+ uses a **Lua** config (`hypr/hyprland.lua`), so Fedora's own (older) package won't read it — hence the COPR. Log out and pick **Hyprland** on the login screen; KDE stays available. Press `SUPER + K` for all shortcuts. `SUPER + SHIFT + W` picks a wallpaper from `~/Pictures/Wallpapers` and Fedora's backgrounds. On login it autostarts Waybar, Mako, hypridle, the polkit agent, tray applets, clipboard history, the wallpaper (hyprpaper), night light from 20:00 (hyprsunset), volume/brightness popups (SwayOSD) and USB auto-mount (udiskie), then Slack, Chrome, Firefox and kitty (edit the `AUTOSTART` block in `hyprland.lua`). Use **nwg-look** for GTK theme/cursor settings.
+Hyprland 0.57+ uses a **Lua** config (`hypr/hyprland.lua`), so Fedora's own (older) package won't read it — hence the COPR. Log out and pick **Hyprland** on the login screen; KDE stays available. Press `SUPER + K` for all shortcuts. `SUPER + SHIFT + W` picks a wallpaper from `~/Pictures/Wallpapers` and Fedora's backgrounds. `SUPER + SHIFT + Y` picks a colour theme (Kanagawa, Catppuccin, Tokyo Night, Gruvbox, Nord, Rosé Pine, Everforest, Catppuccin Latte) and recolours window borders, Waybar, Mako, Fuzzel, the lock screen, kitty and GTK apps at once. To add a theme, copy a file in `themes/` and change the colours; `hypr/scripts/theme.sh` writes the generated colour files outside the repo. On login it autostarts Waybar, Mako, hypridle, the polkit agent, tray applets, clipboard history, the wallpaper (hyprpaper), night light from 20:00 (hyprsunset), volume/brightness popups (SwayOSD) and USB auto-mount (udiskie), then Slack, Chrome, Firefox and kitty (edit the `AUTOSTART` block in `hyprland.lua`). Use **nwg-look** for GTK theme/cursor settings.
 
 ## After setup
 

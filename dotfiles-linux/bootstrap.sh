@@ -36,7 +36,6 @@ if command -v kwriteconfig6 &>/dev/null; then
     echo "Konsole default profile: GNOME.profile"
 fi
 link "$DOTFILES_DIR/kitty/kitty.conf"             "$HOME/.config/kitty/kitty.conf"
-link "$DOTFILES_DIR/kitty/current-theme.conf"     "$HOME/.config/kitty/current-theme.conf"
 
 ### Espanso
 echo 'Linking espanso base file and config'
@@ -61,6 +60,8 @@ link "$DOTFILES_DIR/waybar/config.jsonc"          "$HOME/.config/waybar/config.j
 link "$DOTFILES_DIR/waybar/style.css"             "$HOME/.config/waybar/style.css"
 link "$DOTFILES_DIR/mako/config"                  "$HOME/.config/mako/config"
 link "$DOTFILES_DIR/fuzzel/fuzzel.ini"            "$HOME/.config/fuzzel/fuzzel.ini"
+# Colour theme (switch with SUPER+SHIFT+Y): write the current one, Kanagawa on a fresh machine.
+"$DOTFILES_DIR/hypr/scripts/theme.sh" --apply
 
 ### fastfetch
 echo "Linking fastfetch config..."
