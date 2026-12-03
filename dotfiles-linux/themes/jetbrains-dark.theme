@@ -1,0 +1,4 @@
+# JetBrains New UI "Dark" editor scheme (Rider/IntelliJ 2023+). kitty colours are built from this palette.
+name="JetBrains Dark"     mode=dark  kitty=""
+bg=1e1f22 bg_alt=2b2d30 fg=bcbec4 dim=7a7e85 sel=214283
+blue=56a8f5 violet=c77dbb green=6aab73 yellow=d5b778 orange=cf8e6d red=f75464 cyan=2aacb8

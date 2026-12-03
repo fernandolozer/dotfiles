@@ -82,8 +82,17 @@ selection-match=${yellow}ff
 border=${blue}ff
 EOF
 
-    # kitty: its own full 16-colour version of the theme. Keep the old file if the export fails.
-    if kitty +kitten themes --dump-theme "$kitty" > "$state/kitty.tmp" 2>/dev/null && [ -s "$state/kitty.tmp" ]; then
+    # kitty: its own full 16-colour version of the theme, or (kitty="" in the theme) one built from the palette.
+    # Keep the old file if the export fails.
+    if [ -z "$kitty" ]; then
+        local black=$bg_alt white=$fg
+        [ "$mode" = light ] && { black=$fg; white=$bg_alt; }
+        printf '%s #%s\n' background "$bg" foreground "$fg" cursor "$fg" selection_background "$sel" \
+            selection_foreground "$fg" color0 "$black" color8 "$dim" color1 "$red" color9 "$red" \
+            color2 "$green" color10 "$green" color3 "$yellow" color11 "$yellow" color4 "$blue" color12 "$blue" \
+            color5 "$violet" color13 "$violet" color6 "${cyan:-$blue}" color14 "${cyan:-$blue}" \
+            color7 "$white" color15 "$white" > ~/.config/kitty/theme.conf
+    elif kitty +kitten themes --dump-theme "$kitty" > "$state/kitty.tmp" 2>/dev/null && [ -s "$state/kitty.tmp" ]; then
         mv "$state/kitty.tmp" ~/.config/kitty/theme.conf
     else
         rm -f "$state/kitty.tmp"; echo "kitty theme '$kitty' not found; kept the previous one" >&2

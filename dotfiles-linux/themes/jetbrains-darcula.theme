@@ -1,0 +1,4 @@
+# JetBrains classic Darcula editor scheme. kitty colours are built from this palette.
+name="JetBrains Darcula"  mode=dark  kitty=""
+bg=2b2b2b bg_alt=3c3f41 fg=a9b7c6 dim=808080 sel=214283
+blue=6897bb violet=9876aa green=6a8759 yellow=ffc66d orange=cc7832 red=ff6b68 cyan=299999
