@@ -23,6 +23,7 @@ local scripts     = os.getenv("HOME") .. "/.config/hypr/scripts"
 
 ---------------- AUTOSTART ----------------
 hl.on("hyprland.start", function()
+    hl.exec_cmd(scripts .. "/gtk-dark.sh")                 -- dark theme for Chrome/Slack/GTK apps
     hl.exec_cmd("waybar")
     hl.exec_cmd("mako")
     hl.exec_cmd("hypridle")
@@ -125,6 +126,7 @@ bind(M .. " + SPACE",     run(menu),        "App launcher")
 bind(M .. " + B",         run(browser),     "Browser")
 bind(M .. " + E",         run(fileManager), "File manager")
 bind(M .. " + SHIFT + C", run("hyprpicker -a -n"), "Colour picker (copies hex)")
+bind(M .. " + SHIFT + W", run(scripts .. "/wallpaper.sh"), "Wallpaper picker")
 bind(M .. " + K",         run(scripts .. "/keybinds.sh"), "Show shortcuts")
 bind("ALT + TAB",         run(scripts .. "/window-switcher.sh"), "Switch to any window (jumps to its workspace)")
 bind(M .. " + CTRL + V",  run(scripts .. "/clipboard.sh"), "Clipboard history (with image thumbnails)")

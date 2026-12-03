@@ -54,6 +54,8 @@ link "$DOTFILES_DIR/hypr/hypridle.conf"           "$HOME/.config/hypr/hypridle.c
 link "$DOTFILES_DIR/hypr/hyprlock.conf"           "$HOME/.config/hypr/hyprlock.conf"
 link "$DOTFILES_DIR/hypr/hyprpaper.conf"          "$HOME/.config/hypr/hyprpaper.conf"
 link "$DOTFILES_DIR/hypr/hyprsunset.conf"         "$HOME/.config/hypr/hyprsunset.conf"
+# Wallpaper in use (changed with SUPER+SHIFT+W); start with Fedora's default if none is set yet.
+[ -e "$HOME/.config/hypr/current-wallpaper" ] || ln -sfn /usr/share/backgrounds/f45/default/f45-01-night.jxl "$HOME/.config/hypr/current-wallpaper"
 link "$DOTFILES_DIR/hypr/scripts"                 "$HOME/.config/hypr/scripts"
 link "$DOTFILES_DIR/waybar/config.jsonc"          "$HOME/.config/waybar/config.jsonc"
 link "$DOTFILES_DIR/waybar/style.css"             "$HOME/.config/waybar/style.css"

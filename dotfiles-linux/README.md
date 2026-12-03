@@ -101,7 +101,7 @@ Fedora Light / Breeze Light with the accent colour from the wallpaper, Papirus i
 ./bootstrap.sh      # (re)link hypr/, waybar/, mako/, fuzzel/
 ```
 
-Hyprland 0.57+ uses a **Lua** config (`hypr/hyprland.lua`), so Fedora's own (older) package won't read it — hence the COPR. Log out and pick **Hyprland** on the login screen; KDE stays available. Press `SUPER + K` for all shortcuts. On login it autostarts Waybar, Mako, hypridle, the polkit agent, tray applets, clipboard history, the wallpaper (hyprpaper), night light from 20:00 (hyprsunset), volume/brightness popups (SwayOSD) and USB auto-mount (udiskie), then Slack, Chrome, Firefox and kitty (edit the `AUTOSTART` block in `hyprland.lua`). Use **nwg-look** for GTK theme/cursor settings.
+Hyprland 0.57+ uses a **Lua** config (`hypr/hyprland.lua`), so Fedora's own (older) package won't read it — hence the COPR. Log out and pick **Hyprland** on the login screen; KDE stays available. Press `SUPER + K` for all shortcuts. `SUPER + SHIFT + W` picks a wallpaper from `~/Pictures/Wallpapers` and Fedora's backgrounds. On login it autostarts Waybar, Mako, hypridle, the polkit agent, tray applets, clipboard history, the wallpaper (hyprpaper), night light from 20:00 (hyprsunset), volume/brightness popups (SwayOSD) and USB auto-mount (udiskie), then Slack, Chrome, Firefox and kitty (edit the `AUTOSTART` block in `hyprland.lua`). Use **nwg-look** for GTK theme/cursor settings.
 
 ## After setup
 
