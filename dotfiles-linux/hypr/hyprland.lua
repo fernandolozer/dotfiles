@@ -117,6 +117,7 @@ bind(M .. " + SPACE",     run(menu),        "App launcher")
 bind(M .. " + B",         run(browser),     "Browser")
 bind(M .. " + E",         run(fileManager), "File manager")
 bind(M .. " + K",         run(scripts .. "/keybinds.sh"), "Show shortcuts")
+bind("ALT + TAB",         run(scripts .. "/window-switcher.sh"), "Switch to any window (jumps to its workspace)")
 bind(M .. " + CTRL + V",  run("cliphist list | fuzzel --dmenu --prompt 'clip  ' | cliphist decode | wl-copy"), "Clipboard history")
 bind(M .. " + SHIFT + T", run(terminal .. " -e btop"), "System monitor (btop)")
 
