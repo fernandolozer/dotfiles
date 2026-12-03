@@ -9,6 +9,7 @@ if [ "$EUID" -eq 0 ]; then
     exit 1
 fi
 
+# satty comes from the Terra repo, which deps.sh enables.
 echo "Enabling the Hyprland COPR (Fedora's own hyprland is too old for the Lua config)..."
 sudo dnf copr enable -y lionheartp/Hyprland
 
@@ -17,7 +18,7 @@ sudo dnf install -y \
     hyprland hyprpolkitagent hypridle hyprlock hyprland-guiutils xdg-desktop-portal-hyprland \
     waybar mako fuzzel kitty dolphin \
     network-manager-applet blueman pavucontrol libnotify \
-    grim slurp wl-clipboard cliphist \
+    grim slurp satty wl-clipboard cliphist \
     brightnessctl playerctl wireplumber jq
 
 echo ""

@@ -118,7 +118,8 @@ bind(M .. " + B",         run(browser),     "Browser")
 bind(M .. " + E",         run(fileManager), "File manager")
 bind(M .. " + K",         run(scripts .. "/keybinds.sh"), "Show shortcuts")
 bind("ALT + TAB",         run(scripts .. "/window-switcher.sh"), "Switch to any window (jumps to its workspace)")
-bind(M .. " + CTRL + V",  run("cliphist list | fuzzel --dmenu --prompt 'clip  ' | cliphist decode | wl-copy"), "Clipboard history")
+bind(M .. " + CTRL + V",  run(scripts .. "/clipboard.sh"), "Clipboard history (with image thumbnails)")
+bind("CTRL + SHIFT + V",  run(scripts .. "/clipboard.sh"), "Clipboard history (same as SUPER + CTRL + V)")
 bind(M .. " + SHIFT + T", run(terminal .. " -e btop"), "System monitor (btop)")
 
 -- Session
@@ -163,10 +164,14 @@ bind(M .. " + SHIFT + S",   hl.dsp.window.move({ workspace = "special:scratch" }
 hl.bind(M .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(M .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 
--- Screenshots (saved to ~/Pictures/Screenshots and copied to clipboard)
+-- Screenshots. PRINT / SHIFT+PRINT open Satty to annotate: Enter copies, Ctrl+S saves to ~/Pictures/Screenshots.
+local satty = "satty --filename - --early-exit --copy-command wl-copy"
+    .. " --actions-on-enter save-to-clipboard --output-filename ~/Pictures/Screenshots/%F_%H-%M-%S.png"
+bind("PRINT",         run("mkdir -p ~/Pictures/Screenshots; g=$(slurp) && grim -g \"$g\" - | " .. satty), "Screenshot region (edit in Satty)")
+bind("SHIFT + PRINT", run("mkdir -p ~/Pictures/Screenshots; grim - | " .. satty), "Screenshot full screen (edit in Satty)")
+-- Quick region shot without the editor: saved and copied straight away.
 local shot = "mkdir -p ~/Pictures/Screenshots && f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png && "
-bind("PRINT",         run(shot .. "grim -g \"$(slurp)\" \"$f\" && wl-copy < \"$f\" && notify-send Screenshot \"$f\""), "Screenshot region")
-bind("SHIFT + PRINT", run(shot .. "grim \"$f\" && wl-copy < \"$f\" && notify-send Screenshot \"$f\""),                 "Screenshot full screen")
+bind("CTRL + PRINT",  run(shot .. "g=$(slurp) && grim -g \"$g\" \"$f\" && wl-copy < \"$f\" && notify-send Screenshot \"$f\""), "Quick screenshot region (no editor)")
 
 -- Media / hardware keys
 local L = { locked = true, repeating = true }
@@ -193,5 +198,6 @@ hl.window_rule({
     match = { class = "^(org.pulseaudio.pavucontrol|blueman-manager|nm-connection-editor|org.gnome.Calculator)$" },
     float = true, size = "900 600", center = true,
 })
+hl.window_rule({ name = "float-satty", match = { class = "^(com.gabm.satty)$" }, float = true, size = "2000 1200", center = true })
 hl.layer_rule({ name = "blur-waybar",   match = { namespace = "waybar" },   blur = true })
 hl.layer_rule({ name = "blur-launcher", match = { namespace = "launcher" }, blur = true })
