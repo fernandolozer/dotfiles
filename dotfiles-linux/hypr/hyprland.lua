@@ -4,6 +4,10 @@
 
 ---------------- MONITORS ----------------
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+-- Layout saved by nwg-displays (per machine, not in the repo) overrides the default above.
+local monitors = os.getenv("HOME") .. "/.config/hypr/monitors.lua"
+local f = io.open(monitors)
+if f then f:close(); dofile(monitors) end
 
 -- Workspaces 1-5 on DP-1, 6-10 on HDMI-A-1
 for i = 1, 10 do
@@ -26,6 +30,10 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("nm-applet --indicator")
     hl.exec_cmd("blueman-applet")
     hl.exec_cmd("wl-paste --watch cliphist store")
+    hl.exec_cmd("hyprpaper")                               -- wallpaper (hypr/hyprpaper.conf)
+    hl.exec_cmd("hyprsunset")                              -- night light (hypr/hyprsunset.conf)
+    hl.exec_cmd("swayosd-server")                          -- volume/brightness popups
+    hl.exec_cmd("udiskie --automount --notify --smart-tray") -- auto-mount USB drives, tray icon to eject
     hl.exec_cmd("flatpak run com.slack.Slack")
     hl.exec_cmd(browser)
     hl.exec_cmd("firefox")
@@ -68,7 +76,7 @@ hl.config({
         force_default_wallpaper  = 0,
         disable_hyprland_logo    = true,
         disable_splash_rendering = true,
-        background_color         = 0xff1f1f28, -- Kanagawa sumiInk1; add hyprpaper later for an image
+        background_color         = 0xff1f1f28, -- Kanagawa sumiInk1; shown until hyprpaper draws the wallpaper
         focus_on_activate        = true,
     },
     binds  = { workspace_back_and_forth = true },
@@ -116,6 +124,7 @@ bind(M .. " + RETURN",    run(terminal),    "Terminal")
 bind(M .. " + SPACE",     run(menu),        "App launcher")
 bind(M .. " + B",         run(browser),     "Browser")
 bind(M .. " + E",         run(fileManager), "File manager")
+bind(M .. " + SHIFT + C", run("hyprpicker -a -n"), "Colour picker (copies hex)")
 bind(M .. " + K",         run(scripts .. "/keybinds.sh"), "Show shortcuts")
 bind("ALT + TAB",         run(scripts .. "/window-switcher.sh"), "Switch to any window (jumps to its workspace)")
 bind(M .. " + CTRL + V",  run(scripts .. "/clipboard.sh"), "Clipboard history (with image thumbnails)")
@@ -172,15 +181,18 @@ bind("SHIFT + PRINT", run("mkdir -p ~/Pictures/Screenshots; grim - | " .. satty)
 -- Quick region shot without the editor: saved and copied straight away.
 local shot = "mkdir -p ~/Pictures/Screenshots && f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png && "
 bind("CTRL + PRINT",  run(shot .. "g=$(slurp) && grim -g \"$g\" \"$f\" && wl-copy < \"$f\" && notify-send Screenshot \"$f\""), "Quick screenshot region (no editor)")
+bind(M .. " + PRINT",   run("kooha"), "Screen recorder (Kooha)")
 
 -- Media / hardware keys
 local L = { locked = true, repeating = true }
-bind("XF86AudioRaiseVolume",  run("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), "Volume up",       L)
-bind("XF86AudioLowerVolume",  run("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      "Volume down",     L)
-bind("XF86AudioMute",         run("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     "Mute",            { locked = true })
-bind("XF86AudioMicMute",      run("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   "Mute mic",        { locked = true })
-bind("XF86MonBrightnessUp",   run("brightnessctl -e4 -n2 set 5%+"),                  "Brightness up",   L)
-bind("XF86MonBrightnessDown", run("brightnessctl -e4 -n2 set 5%-"),                  "Brightness down", L)
+-- SwayOSD changes the value and shows a popup; volume is capped at 100%.
+local osd = "swayosd-client --max-volume 100 "
+bind("XF86AudioRaiseVolume",  run(osd .. "--output-volume +5"),          "Volume up",       L)
+bind("XF86AudioLowerVolume",  run(osd .. "--output-volume -5"),          "Volume down",     L)
+bind("XF86AudioMute",         run(osd .. "--output-volume mute-toggle"), "Mute",            { locked = true })
+bind("XF86AudioMicMute",      run(osd .. "--input-volume mute-toggle"),  "Mute mic",        { locked = true })
+bind("XF86MonBrightnessUp",   run(osd .. "--brightness +5"),             "Brightness up",   L)
+bind("XF86MonBrightnessDown", run(osd .. "--brightness -5"),             "Brightness down", L)
 bind("XF86AudioNext",  run("playerctl next"),       "Next track",     { locked = true })
 bind("XF86AudioPrev",  run("playerctl previous"),   "Previous track", { locked = true })
 bind("XF86AudioPlay",  run("playerctl play-pause"), "Play/pause",     { locked = true })

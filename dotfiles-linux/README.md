@@ -26,7 +26,7 @@ dotfiles-linux/
 │   └── fastfetch.config.jsonc
 ├── espanso/            # base.yml (snippets) + config.yml (settings, Alt+Space search off)
 ├── kde/                # kglobalshortcutsrc (KDE global shortcuts) → ~/.config
-├── hypr/               # hyprland.lua, hypridle, hyprlock, scripts/ → ~/.config/hypr
+├── hypr/               # hyprland.lua, hypridle, hyprlock, hyprpaper, hyprsunset, scripts/ → ~/.config/hypr
 ├── waybar/             # Waybar bar config + style → ~/.config/waybar
 ├── mako/               # Notification daemon config → ~/.config/mako
 ├── fuzzel/             # App launcher config → ~/.config/fuzzel
@@ -77,7 +77,7 @@ Run as your normal user. This symlinks all configs to their correct locations:
 | `kde/kglobalshortcutsrc` | `~/.config/kglobalshortcutsrc` (log out and back in to apply) |
 | `konsole/` | `~/.local/share/konsole/` |
 | `kitty/` | `~/.config/kitty/` |
-| `hypr/` | `~/.config/hypr/` (`hyprland.lua`, `hypridle.conf`, `hyprlock.conf`, `scripts/`) |
+| `hypr/` | `~/.config/hypr/` (`hyprland.lua`, `hypridle.conf`, `hyprlock.conf`, `hyprpaper.conf`, `hyprsunset.conf`, `scripts/`) |
 | `waybar/`, `mako/`, `fuzzel/` | `~/.config/<name>/` |
 | `nvim/` | `~/.config/nvim/` |
 | `yazi/` | `~/.config/yazi/` |
@@ -101,7 +101,7 @@ Fedora Light / Breeze Light with the accent colour from the wallpaper, Papirus i
 ./bootstrap.sh      # (re)link hypr/, waybar/, mako/, fuzzel/
 ```
 
-Hyprland 0.57+ uses a **Lua** config (`hypr/hyprland.lua`), so Fedora's own (older) package won't read it — hence the COPR. Log out and pick **Hyprland** on the login screen; KDE stays available. Press `SUPER + K` for all shortcuts. On login it autostarts Waybar, Mako, hypridle, the polkit agent, tray applets, clipboard history, then Slack, Chrome, Firefox and kitty (edit the `AUTOSTART` block in `hyprland.lua`).
+Hyprland 0.57+ uses a **Lua** config (`hypr/hyprland.lua`), so Fedora's own (older) package won't read it — hence the COPR. Log out and pick **Hyprland** on the login screen; KDE stays available. Press `SUPER + K` for all shortcuts. On login it autostarts Waybar, Mako, hypridle, the polkit agent, tray applets, clipboard history, the wallpaper (hyprpaper), night light from 20:00 (hyprsunset), volume/brightness popups (SwayOSD) and USB auto-mount (udiskie), then Slack, Chrome, Firefox and kitty (edit the `AUTOSTART` block in `hyprland.lua`). Use **nwg-look** for GTK theme/cursor settings.
 
 ## After setup
 

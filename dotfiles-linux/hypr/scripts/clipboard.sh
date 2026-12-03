@@ -17,6 +17,9 @@ pick=$(while IFS=$'\t' read -r id text; do
 done <<<"$list" | fuzzel --dmenu --prompt 'clip  ' --line-height 72 --lines 8 --width 70) || exit 0
 
 cliphist decode <<<"$pick" | wl-copy
+# Paste it into the window that had focus (Ctrl+V; kitty is mapped to paste on Ctrl+V too).
+sleep 0.15  # give focus back to that window after fuzzel closes
+wtype -M ctrl v -m ctrl
 
 # Drop thumbnails of entries cliphist has since forgotten.
 cut -f1 <<<"$list" | sed 's/$/.png/' | sort > "$thumbs/.keep"
