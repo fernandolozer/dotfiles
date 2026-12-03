@@ -26,12 +26,12 @@ window#waybar {
 #custom-logo { color: @blue; padding: 0 12px 0 14px; font-size: 15px; }
 
 #workspaces button {
-  color: @dim;
+  color: @fg;
   padding: 0 7px;
   background: transparent;
 }
-#workspaces button.empty  { color: alpha(@dim, 0.5); }
-#workspaces button.active { color: @yellow; box-shadow: inset 0 -2px @yellow; }
+#workspaces button.empty  { color: @dim; }
+#workspaces button.active { color: @bg; background: @yellow; font-weight: bold; }
 #workspaces button.urgent { color: @red; }
 #workspaces button:hover  { background: @bg-alt; color: @fg; }
 

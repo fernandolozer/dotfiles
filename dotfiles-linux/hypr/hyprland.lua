@@ -45,10 +45,10 @@ hl.config({
     general = {
         gaps_in     = 5,
         gaps_out    = 10,
-        border_size = 2,
+        border_size = 3,
         col = {
-            active_border   = { colors = { "rgba(7e9cd8ee)", "rgba(957fb8ee)" }, angle = 45 },
-            inactive_border = "rgba(54546daa)",
+            active_border   = { colors = { "rgba(e6c384ff)", "rgba(ffa066ff)" }, angle = 45 }, -- bright yellow→orange
+            inactive_border = "rgba(2a2a3788)", -- near-background, so the active one pops
         },
         resize_on_border = true,
         allow_tearing    = false,
@@ -57,7 +57,7 @@ hl.config({
     decoration = {
         rounding         = 0,
         active_opacity   = 1.0,
-        inactive_opacity = 0.95,
+        inactive_opacity = 0.88,
         shadow = { enabled = true, range = 4, render_power = 3, color = 0xee1a1a1a },
         blur   = { enabled = true, size = 3, passes = 2, vibrancy = 0.1696 },
     },
