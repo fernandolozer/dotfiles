@@ -8,10 +8,10 @@ if [ "$EUID" -eq 0 ]; then
     exit 1
 fi
 
-# Current look. For dark: org.kde.breezedark.desktop / BreezeDark / Papirus / prefer-dark
+# Current look. For dark: org.kde.breezedark.desktop / BreezeDark / Papirus-Dark / prefer-dark
 LOOK_AND_FEEL="org.fedoraproject.fedoralight.desktop"
 COLOR_SCHEME="BreezeLight"
-ICON_THEME="breeze"
+ICON_THEME="Papirus"
 GTK_COLOR_SCHEME="prefer-light"
 
 UI_FONT="Adwaita Sans"
