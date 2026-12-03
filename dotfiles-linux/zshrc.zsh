@@ -30,7 +30,6 @@ source "$DOTFILES_DIR/components/git.sh"
 
 # Case-insensitive tab completion
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
-autoload -Uz compinit && compinit
 
 # Bracketed paste (safe paste - avoids executing pasted newlines immediately)
 autoload -Uz bracketed-paste-magic

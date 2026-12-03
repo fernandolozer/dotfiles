@@ -2,11 +2,6 @@
 # Loads git branch info if not already provided by the prompt theme (e.g., oh-my-posh)
 
 if command -v git &> /dev/null; then
-    # Source git completion if available
-    if [ -f /usr/share/zsh/site-functions/_git ]; then
-        autoload -Uz compinit && compinit
-    fi
-
     # Helper: print current branch name
     git_branch() {
         git symbolic-ref --short HEAD 2>/dev/null

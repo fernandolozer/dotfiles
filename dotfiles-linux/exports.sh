@@ -12,10 +12,24 @@ export XDG_CACHE_HOME="$HOME/.cache"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/bin:$PATH"
 
-# nvm
+# nvm, lazy-loaded: loading nvm.sh costs ~0.5s per shell. The default Node goes on PATH
+# directly (alias chain like default -> lts/* -> lts/<name> -> vX.Y.Z), and nvm.sh loads
+# the first time `nvm` runs.
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+  () {
+    local v=default
+    while [[ -f "$NVM_DIR/alias/$v" ]]; do v=$(<"$NVM_DIR/alias/$v"); done
+    local dirs=("$NVM_DIR"/versions/node/${v}*(N/nOn))
+    (( ${#dirs} )) && export PATH="${dirs[1]}/bin:$PATH"
+  }
+  nvm() {
+    unfunction nvm
+    \. "$NVM_DIR/nvm.sh"
+    [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+    nvm "$@"
+  }
+fi
 
 # pnpm
 export PNPM_HOME="$HOME/.local/share/pnpm"
