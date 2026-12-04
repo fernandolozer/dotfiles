@@ -83,8 +83,9 @@ link "$DOTFILES_DIR/yazi/yazi.toml"               "$HOME/.config/yazi/yazi.toml"
 link "$DOTFILES_DIR/yazi/theme.toml"              "$HOME/.config/yazi/theme.toml"
 
 ### Zed
-echo "Linking Zed keymap..."
+echo "Linking Zed settings and keymap (extensions in auto_install_extensions install on first start)..."
 mkdir -p "$HOME/.config/zed"
+link "$(dirname "$DOTFILES_DIR")/zed/settings.json" "$HOME/.config/zed/settings.json"
 link "$(dirname "$DOTFILES_DIR")/zed/keymap.json" "$HOME/.config/zed/keymap.json"
 
 ### Rider keymap
