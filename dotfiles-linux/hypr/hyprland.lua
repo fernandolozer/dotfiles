@@ -28,7 +28,8 @@ local scripts     = os.getenv("HOME") .. "/.config/hypr/scripts"
 -- Theme colours from hypr/scripts/theme.sh (SUPER+SHIFT+Y); Kanagawa if none was applied yet.
 local theme = { bg = "1f1f28", bg_alt = "2a2a37", fg = "dcd7ba", blue = "7e9cd8", accent = "e6c384" }
 local ok, t = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/theme/colors.lua")
-if ok and type(t) == "table" then theme = t end
+-- Merge over the defaults, so a colors.lua written by an older theme.sh can't leave a field nil.
+if ok and type(t) == "table" then for k, v in pairs(t) do theme[k] = v end end
 
 ---------------- AUTOSTART ----------------
 hl.on("hyprland.start", function()
