@@ -26,19 +26,18 @@ local menu        = "fuzzel"
 local scripts     = os.getenv("HOME") .. "/.config/hypr/scripts"
 
 -- Theme colours from hypr/scripts/theme.sh (SUPER+SHIFT+Y); Kanagawa if none was applied yet.
-local theme = { bg = "1f1f28", bg_alt = "2a2a37", fg = "dcd7ba", yellow = "e6c384", orange = "ffa066" }
+local theme = { bg = "1f1f28", bg_alt = "2a2a37", fg = "dcd7ba", blue = "7e9cd8", accent = "e6c384" }
 local ok, t = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/theme/colors.lua")
 if ok and type(t) == "table" then theme = t end
 
 ---------------- AUTOSTART ----------------
 hl.on("hyprland.start", function()
     hl.exec_cmd(scripts .. "/theme.sh --apply")            -- current theme: GTK dark/light for Chrome/Slack, app colours
+    hl.exec_cmd("hyprpm reload -n")                        -- plugins enabled with hyprpm (Hyprspace overview)
     hl.exec_cmd("waybar")
     hl.exec_cmd("mako")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
-    hl.exec_cmd("nm-applet --indicator")
-    hl.exec_cmd("blueman-applet")
     hl.exec_cmd("wl-paste --watch cliphist store")
     hl.exec_cmd("hyprpaper")                               -- wallpaper (hypr/hyprpaper.conf)
     hl.exec_cmd("hyprsunset")                              -- night light (hypr/hyprsunset.conf)
@@ -56,6 +55,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("XCURSOR_THEME", "Adwaita")
 hl.env("HYPRCURSOR_THEME", "Adwaita")
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
+hl.env("QT_QPA_PLATFORMTHEME", "kde")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 
 ---------------- LOOK AND FEEL ----------------
@@ -65,7 +65,7 @@ hl.config({
         gaps_out    = 5,
         border_size = 3,
         col = {
-            active_border   = { colors = { "rgba(" .. theme.yellow .. "ff)", "rgba(" .. theme.orange .. "ff)" }, angle = 45 }, -- bright yellow→orange
+            active_border   = "rgba(" .. theme.accent .. "ff)",
             inactive_border = "rgba(" .. theme.bg_alt .. "88)", -- near-background, so the active one pops
         },
         resize_on_border = true,
@@ -76,8 +76,21 @@ hl.config({
         rounding         = 0,
         active_opacity   = 1.0,
         inactive_opacity = 1.0,
-        shadow = { enabled = true, range = 4, render_power = 3, color = 0xee1a1a1a },
+        shadow = { enabled = true, range = 4, render_power = 3, color = tonumber("ee" .. theme.bg, 16) },
         blur   = { enabled = true, size = 3, passes = 2, vibrancy = 0.1696 },
+    },
+    group = {
+        col = {
+            border_active   = "rgba(" .. theme.accent .. "ff)",
+            border_inactive = "rgba(" .. theme.bg_alt .. "88)",
+        },
+        groupbar = {
+            text_color = "rgba(" .. theme.fg .. "ff)",
+            col = {
+                active   = "rgba(" .. theme.accent .. "ff)",
+                inactive = "rgba(" .. theme.bg_alt .. "ff)",
+            },
+        },
     },
     animations = { enabled = true },
     dwindle    = { preserve_split = true },
@@ -102,6 +115,20 @@ hl.config({
         touchpad = { natural_scroll = true },
     },
 })
+
+-- Hyprspace workspace overview (plugin, see hyprland.sh); only once hyprpm has loaded it.
+if hl.plugin.overview then
+    hl.config({
+        plugin = {
+            overview = {
+                panelColor                = "#" .. theme.bg,
+                panelBorderColor          = "#" .. theme.accent,
+                workspaceActiveBorder     = "#" .. theme.accent,
+                autoDrag                  = true,
+            },
+        },
+    })
+end
 
 hl.curve("easeOutQuint", { type = "bezier", points = { {0.23, 1},  {0.32, 1} } })
 hl.curve("linear",       { type = "bezier", points = { {0, 0},     {1, 1} } })
@@ -142,6 +169,10 @@ bind("ALT + TAB",         run(scripts .. "/window-switcher.sh"), "Switch to any 
 bind(M .. " + CTRL + V",  run(scripts .. "/clipboard.sh"), "Clipboard history (with image thumbnails)")
 bind("CTRL + SHIFT + V",  run(scripts .. "/clipboard.sh"), "Clipboard history (same as SUPER + CTRL + V)")
 bind(M .. " + SHIFT + T", run(terminal .. " -e btop"), "System monitor (btop)")
+bind(M .. " + C",         run(scripts .. "/calc.sh"), "Calculator (Enter on empty line copies the result)")
+bind(M .. " + PERIOD",    run(scripts .. "/emoji.sh"), "Emoji picker")
+bind(M .. " + N",         run(scripts .. "/notifications.sh"), "Notification history (copies the text)")
+bind(M .. " + SHIFT + N", run("makoctl restore"), "Show the last dismissed notification again")
 
 -- Session
 bind(M .. " + ESCAPE",    run(scripts .. "/power-menu.sh"), "Power menu")
@@ -157,6 +188,7 @@ bind(M .. " + T", hl.dsp.window.float({ action = "toggle" }),      "Toggle float
 bind(M .. " + J", hl.dsp.layout("togglesplit"),                    "Toggle split direction")
 bind(M .. " + P", hl.dsp.window.pseudo(),                          "Pseudo-tile")
 bind(M .. " + O", hl.dsp.window.pin(),                             "Pin floating window")
+bind(M .. " + A", function() if hl.plugin.overview then hl.plugin.overview.toggle("all") end end, "Workspace overview (Hyprspace)")
 bind(M .. " + G", hl.dsp.group.toggle(),                           "Toggle window group (tabs)")
 
 for key, dir in pairs({ left = "left", right = "right", up = "up", down = "down", h = "left", l = "right" }) do
@@ -194,6 +226,7 @@ bind("SHIFT + PRINT", run("mkdir -p ~/Pictures/Screenshots; grim - | " .. satty)
 local shot = "mkdir -p ~/Pictures/Screenshots && f=~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png && "
 bind("CTRL + PRINT",  run(shot .. "g=$(slurp) && grim -g \"$g\" \"$f\" && wl-copy < \"$f\" && notify-send Screenshot \"$f\""), "Quick screenshot region (no editor)")
 bind(M .. " + PRINT",   run("kooha"), "Screen recorder (Kooha)")
+bind(M .. " + SHIFT + PRINT", run(scripts .. "/ocr.sh"), "Copy text from a screen region (OCR)")
 
 -- Media / hardware keys
 local L = { locked = true, repeating = true }
@@ -223,5 +256,9 @@ hl.window_rule({
     float = true, size = "900 600", center = true,
 })
 hl.window_rule({ name = "float-satty", match = { class = "^(com.gabm.satty)$" }, float = true, size = "2000 1200", center = true })
-hl.layer_rule({ name = "blur-waybar",   match = { namespace = "waybar" },   blur = true })
+hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
+hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
+hl.window_rule({ name = "solo-no-border",       match = { float = false, workspace = "w[tv1]" }, border_size = 0 })
+hl.window_rule({ name = "solo-max-no-border",   match = { float = false, workspace = "f[1]" },   border_size = 0 })
+hl.layer_rule({ name = "blur-waybar",  match = { namespace = "waybar" },   blur = true })
 hl.layer_rule({ name = "blur-launcher", match = { namespace = "launcher" }, blur = true })

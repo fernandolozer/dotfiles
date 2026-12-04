@@ -1,3 +1,3 @@
-name="GitHub Light"       mode=light kitty="GitHub Light"
+name="GitHub Light"       mode=light kitty="GitHub Light"  accent=0969da
 bg=ffffff bg_alt=f6f8fa fg=1f2328 dim=656d76 sel=b6e3ff
 blue=0969da violet=8250df green=1a7f37 yellow=9a6700 orange=bc4c00 red=cf222e

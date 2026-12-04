@@ -1,3 +1,3 @@
-name="Monokai"            mode=dark  kitty="Monokai"
+name="Monokai"            mode=dark  kitty="Monokai"  accent=f92672
 bg=272822 bg_alt=3e3d32 fg=f8f8f2 dim=75715e sel=49483e
 blue=66d9ef violet=ae81ff green=a6e22e yellow=e6db74 orange=fd971f red=f92672

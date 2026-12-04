@@ -1,3 +1,3 @@
-name="One Dark"           mode=dark  kitty="OneDark-Pro"
+name="One Dark"           mode=dark  kitty="OneDark-Pro"  accent=61afef
 bg=282c34 bg_alt=2c313a fg=abb2bf dim=5c6370 sel=3e4451
 blue=61afef violet=c678dd green=98c379 yellow=e5c07b orange=d19a66 red=e06c75

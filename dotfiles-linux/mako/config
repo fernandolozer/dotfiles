@@ -6,6 +6,7 @@ width=360
 border-size=2
 border-radius=0
 default-timeout=5000
+max-history=50
 # Colours: ~/.config/mako/colors, written by hypr/scripts/theme.sh
 include=~/.config/mako/colors
 

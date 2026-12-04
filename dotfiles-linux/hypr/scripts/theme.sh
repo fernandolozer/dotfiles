@@ -3,7 +3,7 @@
 #   theme.sh            pick a theme in fuzzel (with colour swatches), apply it and reload everything
 #   theme.sh <id>       apply that theme and reload everything
 #   theme.sh --apply    write the current theme's files without reloading (Hyprland start, bootstrap.sh)
-# Generated files live outside the repo: ~/.config/hypr/theme/, waybar/colors.css, mako/colors,
+# Generated files live outside the repo: ~/.config/hypr/theme/, waybar/colors.css + theme.jsonc, mako/colors,
 # fuzzel/colors.ini and kitty/theme.conf. The configs in the repo include them.
 set -euo pipefail
 themes="$(cd "$(dirname "$(readlink -f "$0")")/../../themes" && pwd)"
@@ -22,7 +22,7 @@ pick() {
         (   source "$themes/${ids[n]}.theme"
             png="$swatches/${ids[n]}.png"
             [ "$png" -nt "$themes/${ids[n]}.theme" ] ||
-                magick -size 24x48 xc:"#$bg" xc:"#$fg" xc:"#$blue" xc:"#$violet" \
+                magick -size 24x48 xc:"#$accent" xc:"#$bg" xc:"#$fg" xc:"#$blue" xc:"#$violet" \
                     xc:"#$green" xc:"#$yellow" xc:"#$orange" xc:"#$red" +append "$png"
             printf '%s\0icon\x1f%s\n' "$name" "$png" )
     done > "$list"
@@ -40,7 +40,7 @@ write_files() {
 
     # Hyprland: borders and background (hyprland.lua dofile()s this)
     cat > "$state/colors.lua" <<EOF
-return { bg = "$bg", bg_alt = "$bg_alt", fg = "$fg", yellow = "$yellow", orange = "$orange" }
+return { bg = "$bg", bg_alt = "$bg_alt", fg = "$fg", blue = "$blue", accent = "$accent" }
 EOF
 
     # Lock screen (sourced by hyprlock.conf)
@@ -54,14 +54,18 @@ EOF
 EOF
 
     # Waybar (@import in style.css)
-    printf '@define-color %s #%s;\n' bg "$bg" bg-alt "$bg_alt" fg "$fg" dim "$dim" blue "$blue" \
+    printf '@define-color %s #%s;\n' accent "$accent" bg "$bg" bg-alt "$bg_alt" fg "$fg" dim "$dim" blue "$blue" \
         violet "$violet" green "$green" yellow "$yellow" orange "$orange" red "$red" > ~/.config/waybar/colors.css
+    # Waybar calendar markup can't use CSS colours ("include" in config.jsonc)
+    cat > ~/.config/waybar/theme.jsonc <<EOF
+{ "clock": { "calendar": { "format": { "today": "<span color='#$yellow'><b>{}</b></span>" } } } }
+EOF
 
     # Mako (include= in mako/config)
     cat > ~/.config/mako/colors <<EOF
 background-color=#${bg}f2
 text-color=#$fg
-border-color=#$blue
+border-color=#$accent
 progress-color=over #$sel
 
 [urgency=high]
@@ -73,13 +77,13 @@ EOF
 [colors]
 background=${bg}f2
 text=${fg}ff
-prompt=${blue}ff
+prompt=${accent}ff
 input=${fg}ff
 match=${yellow}ff
 selection=${sel}ff
 selection-text=${fg}ff
 selection-match=${yellow}ff
-border=${blue}ff
+border=${accent}ff
 EOF
 
     # kitty: its own full 16-colour version of the theme, or (kitty="" in the theme) one built from the palette.
@@ -98,12 +102,16 @@ EOF
         rm -f "$state/kitty.tmp"; echo "kitty theme '$kitty' not found; kept the previous one" >&2
     fi
 
-    # GTK apps (Chrome, Slack, Firefox follow this through the portal)
-    local gtk=Breeze-Dark icons=Papirus-Dark
-    [ "$mode" = light ] && { gtk=Breeze; icons=Papirus-Light; }
+    # GTK apps (Chrome, Slack, Firefox, Zed follow this through the portal)
+    local gtk=Breeze-Dark icons=Papirus-Dark kde=BreezeDark
+    [ "$mode" = light ] && { gtk=Breeze; icons=Papirus-Light; kde=BreezeLight; }
     gsettings set org.gnome.desktop.interface color-scheme "prefer-$mode"
     gsettings set org.gnome.desktop.interface gtk-theme "$gtk"
     gsettings set org.gnome.desktop.interface icon-theme "$icons"
+
+    # Qt/KDE apps (Dolphin, Kate) read kdeglobals through QT_QPA_PLATFORMTHEME=kde
+    plasma-apply-colorscheme "$kde" >/dev/null 2>&1 || true
+    kwriteconfig6 --file kdeglobals --group Icons --key Theme "$icons"
 }
 
 reload_all() {

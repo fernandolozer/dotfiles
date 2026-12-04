@@ -1,4 +1,4 @@
 # JetBrains New UI "Light" editor scheme. kitty colours are built from this palette.
-name="JetBrains Light"    mode=light kitty=""
+name="JetBrains Light"    mode=light kitty=""  accent=3574f0
 bg=ffffff bg_alt=f7f8fa fg=080808 dim=8c8c8c sel=a6d2ff
 blue=0033b3 violet=871094 green=067d17 yellow=9e880d orange=c76b00 red=e55757 cyan=00627a

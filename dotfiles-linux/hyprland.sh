@@ -20,7 +20,14 @@ sudo dnf install -y \
     network-manager-applet blueman pavucontrol libnotify \
     grim slurp satty wl-clipboard cliphist ImageMagick \
     brightnessctl playerctl wireplumber jq \
-    hyprpaper hyprsunset hyprpicker SwayOSD udiskie wtype kooha nwg-displays nwg-look
+    hyprpaper hyprsunset hyprpicker SwayOSD udiskie wtype kooha nwg-displays nwg-look \
+    qalculate tesseract tesseract-langpack-por unicode-emoji
+
+echo "Building the Hyprspace overview plugin (rebuilt by 'hyprpm update' after each Hyprland update)..."
+sudo dnf install -y cmake meson cpio pkgconf-pkg-config gcc-c++ git hyprland-devel
+hyprpm update
+hyprpm add https://github.com/KZDKM/Hyprspace
+hyprpm enable Hyprspace
 
 echo ""
 echo "Hyprland installed. Run ./bootstrap.sh to link the configs, then log out and pick Hyprland."

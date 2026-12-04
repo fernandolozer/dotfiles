@@ -22,7 +22,7 @@ window#waybar {
   background: transparent;
 }
 #workspaces button.empty  { color: @dim; }
-#workspaces button.active { color: @bg; background: @yellow; font-weight: bold; }
+#workspaces button.active { color: @bg; background: @accent; font-weight: bold; }
 #workspaces button.urgent { color: @red; }
 #workspaces button:hover  { background: @bg-alt; color: @fg; }
 
