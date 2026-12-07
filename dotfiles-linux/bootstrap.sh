@@ -57,6 +57,7 @@ link "$DOTFILES_DIR/hypr/hyprsunset.conf"         "$HOME/.config/hypr/hyprsunset
 [ -e "$HOME/.config/hypr/current-wallpaper" ] || ln -sfn /usr/share/backgrounds/f45/default/f45-01-night.jxl "$HOME/.config/hypr/current-wallpaper"
 link "$DOTFILES_DIR/hypr/scripts"                 "$HOME/.config/hypr/scripts"
 link "$DOTFILES_DIR/hypr/hosts"                   "$HOME/.config/hypr/hosts"
+link "$DOTFILES_DIR/dbus/org.freedesktop.secrets.service" "$HOME/.local/share/dbus-1/services/org.freedesktop.secrets.service"  # KDE wallet answers password requests, not gnome-keyring
 link "$DOTFILES_DIR/waybar/config.jsonc"          "$HOME/.config/waybar/config.jsonc"
 link "$DOTFILES_DIR/waybar/style.css"             "$HOME/.config/waybar/style.css"
 link "$DOTFILES_DIR/mako/config"                  "$HOME/.config/mako/config"

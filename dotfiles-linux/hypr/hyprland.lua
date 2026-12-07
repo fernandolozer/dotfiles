@@ -12,7 +12,7 @@ end
 
 -- Per-machine settings (monitors, workspace rules...) in hypr/hosts/<hostname>.lua.
 local p = io.popen("uname -n")
-local host = p and p:read("*l") or ""
+local host = (p and p:read("*l") or ""):lower()  -- hostnames like "Computador" vs hosts/computador.lua
 if p then p:close() end
 load_if_exists(os.getenv("HOME") .. "/.config/hypr/hosts/" .. host .. ".lua")
 -- Layout saved by nwg-displays (per machine, not in the repo) overrides everything above.
@@ -33,6 +33,7 @@ if ok and type(t) == "table" then for k, v in pairs(t) do theme[k] = v end end
 
 ---------------- AUTOSTART ----------------
 hl.on("hyprland.start", function()
+    hl.exec_cmd("/usr/libexec/pam_kwallet_init")           -- unlock the KDE wallet opened at login (Plasma does this itself), else apps fall back to a locked gnome-keyring and prompt
     hl.exec_cmd(scripts .. "/theme.sh --apply")            -- current theme: GTK dark/light for Chrome/Slack, app colours
     hl.exec_cmd("hyprpm reload -n")                        -- plugins enabled with hyprpm (Hyprspace overview)
     hl.exec_cmd("waybar")
@@ -44,11 +45,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hyprsunset")                              -- night light (hypr/hyprsunset.conf)
     hl.exec_cmd("swayosd-server")                          -- volume/brightness popups
     hl.exec_cmd("udiskie --automount --notify --smart-tray") -- auto-mount USB drives, tray icon to eject
-    hl.exec_cmd("flatpak run com.slack.Slack")
-    hl.exec_cmd(browser)
-    hl.exec_cmd("firefox")
-    hl.exec_cmd(terminal)
 end)
+-- Everyday apps (Slack, browsers, terminal) start from hosts/<hostname>.lua, so each machine picks their workspaces.
 
 ---------------- ENVIRONMENT ----------------
 hl.env("XCURSOR_SIZE", "24")
@@ -257,6 +255,7 @@ hl.window_rule({
     float = true, size = "900 600", center = true,
 })
 hl.window_rule({ name = "float-satty", match = { class = "^(com.gabm.satty)$" }, float = true, size = "2000 1200", center = true })
+hl.window_rule({ name = "tile-chrome-meet", match = { class = "^(google-chrome)$", title = "^Meet" }, tile = true })
 hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
 hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
 hl.window_rule({ name = "solo-no-border",       match = { float = false, workspace = "w[tv1]" }, border_size = 0 })
