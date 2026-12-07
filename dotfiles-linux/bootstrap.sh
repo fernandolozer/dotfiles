@@ -57,6 +57,12 @@ link "$DOTFILES_DIR/hypr/hyprsunset.conf"         "$HOME/.config/hypr/hyprsunset
 [ -e "$HOME/.config/hypr/current-wallpaper" ] || ln -sfn /usr/share/backgrounds/f45/default/f45-01-night.jxl "$HOME/.config/hypr/current-wallpaper"
 link "$DOTFILES_DIR/hypr/scripts"                 "$HOME/.config/hypr/scripts"
 link "$DOTFILES_DIR/hypr/hosts"                   "$HOME/.config/hypr/hosts"
+# hyprlock's PAM stack without pam_fprintd (it blocks the password ~30s; hyprlock does fingerprint itself).
+# Copied as root, not linked: a user-writable PAM file would let anything running as you rewrite login rules.
+if ! cmp -s "$DOTFILES_DIR/hypr/pam.d/hyprlock" /etc/pam.d/hyprlock; then
+    sudo install -m 644 -o root -g root "$DOTFILES_DIR/hypr/pam.d/hyprlock" /etc/pam.d/hyprlock
+    echo "Installed: /etc/pam.d/hyprlock"
+fi
 link "$DOTFILES_DIR/dbus/org.freedesktop.secrets.service" "$HOME/.local/share/dbus-1/services/org.freedesktop.secrets.service"  # KDE wallet answers password requests, not gnome-keyring
 link "$DOTFILES_DIR/waybar/config.jsonc"          "$HOME/.config/waybar/config.jsonc"
 link "$DOTFILES_DIR/waybar/style.css"             "$HOME/.config/waybar/style.css"

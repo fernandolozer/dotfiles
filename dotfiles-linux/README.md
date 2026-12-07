@@ -27,7 +27,7 @@ dotfiles-linux/
 │   └── fastfetch.config.jsonc
 ├── espanso/            # base.yml (snippets) + config.yml (settings, Alt+Space search off)
 ├── kde/                # kglobalshortcutsrc (KDE global shortcuts) → ~/.config
-├── hypr/               # hyprland.lua, hypridle, hyprlock, hyprpaper, hyprsunset, scripts/ → ~/.config/hypr
+├── hypr/               # hyprland.lua, hypridle, hyprlock, hyprpaper, hyprsunset, scripts/ → ~/.config/hypr; pam.d/hyprlock → /etc/pam.d
 ├── waybar/             # Waybar bar config + style → ~/.config/waybar
 ├── mako/               # Notification daemon config → ~/.config/mako
 ├── fuzzel/             # App launcher config → ~/.config/fuzzel
