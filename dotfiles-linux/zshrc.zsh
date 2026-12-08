@@ -41,5 +41,7 @@ zle -N bracketed-paste bracketed-paste-magic
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
+command -v direnv &>/dev/null && eval "$(direnv hook zsh)"
+
 bindkey "^[[1;5C" forward-word   # Ctrl+Right
 bindkey "^[[1;5D" backward-word  # Ctrl+Left

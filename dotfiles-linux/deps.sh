@@ -95,6 +95,7 @@ sudo dnf install -y --skip-broken \
     curl \
     git \
     git-credential-libsecret \
+    direnv \
     zsh \
     neovim \
     fastfetch \

@@ -27,6 +27,15 @@ link "$DOTFILES_DIR/home/.npmrc"                  "$HOME/.npmrc"
 link "$DOTFILES_DIR/home/.gemrc"                  "$HOME/.gemrc"
 link "$DOTFILES_DIR/home/.p10k.zsh"               "$HOME/.p10k.zsh"
 
+### direnv
+# ~/projects uses a separate Claude Code install/config (CLAUDE_CONFIG_DIR)
+echo "Linking direnv project config..."
+link "$DOTFILES_DIR/direnv/projects.envrc"        "$HOME/projects/.envrc"
+if command -v direnv &>/dev/null; then
+    direnv allow "$HOME/projects"
+    echo "direnv: allowed $HOME/projects/.envrc"
+fi
+
 ### Terminals
 echo "Linking Konsole and kitty configs..."
 link "$DOTFILES_DIR/konsole/Adwaita.colorscheme"  "$HOME/.local/share/konsole/Adwaita.colorscheme"
