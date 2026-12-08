@@ -9,6 +9,7 @@
 # it gets replaced by the "replace" string.
 matches:
   - trigger: ",,tag"
+    force_mode: keys
     replace: "git push; git tag test HEAD --force; git push origin test --force; echo -e '\n\n\nNow Just open the browser with \n\n https://wjenkins.snappcar.nl/view/1.TEST/job/2-tst1-deploy/build?delay=0sec ' "
 
   - trigger: "gcb"
@@ -56,6 +57,7 @@ matches:
           layout: "Enter Service [[service]]"
 
   - trigger: ",,tocsv"
+    force_mode: keys
     replace: |
       // Converts your collection into a CSV-formatted string
       string csv = Util.ToCsvString(myList);
