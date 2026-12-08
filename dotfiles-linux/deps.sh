@@ -58,6 +58,8 @@ install_github_rpm() {
 section "System upgrade"
 # Hard dependency — if this fails something is seriously wrong
 sudo dnf upgrade --refresh -y
+# A Hyprland upgrade leaves hyprpm plugins built for the old version ("Headers outdated" at login).
+command -v hyprpm >/dev/null && try "hyprpm update (rebuild plugins for the new Hyprland)" hyprpm update
 
 # ── Repos ─────────────────────────────────────────────────────────────────────
 

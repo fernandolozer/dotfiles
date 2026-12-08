@@ -1,26 +1,32 @@
 #!/usr/bin/env bash
-# Clipboard history in fuzzel, with thumbnails for copied images. The pick is copied back to the clipboard.
-# Images are decoded once into a cache and shown through fuzzel's rofi-style "\0icon\x1f<path>" entries.
-thumbs="${XDG_CACHE_HOME:-$HOME/.cache}/cliphist-thumbs"
-mkdir -p "$thumbs"
+# Clipboard history in rofi: text entries show their first 3 lines, copied PNGs show a thumbnail.
+# The pick is copied back to the clipboard and pasted into the focused window.
+# Previews are decoded once into a cache (cliphist entries never change), so only new entries cost anything.
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/cliphist-thumbs"
+mkdir -p "$cache"
 
 list=$(cliphist list)
+mapfile -t ids < <(cut -f1 <<<"$list")
 
-pick=$(while IFS=$'\t' read -r id text; do
-    # shortcut: fuzzel only draws PNG/SVG icons, so jpg/bmp/webp entries show as text only.
+# Entries are separated by \x1e so they can hold newlines; "\0icon\x1f<path>" adds a thumbnail.
+i=$(while IFS=$'\t' read -r id text; do
+    # shortcut: only PNG gets a thumbnail; jpg/bmp/webp show cliphist's "[[ binary data ]]" line.
     if [[ $text == "[[ binary data "*" png "* ]]; then
-        [ -s "$thumbs/$id.png" ] || cliphist decode "$id" > "$thumbs/$id.png"
-        printf '%s\t%s\0icon\x1f%s\n' "$id" "$text" "$thumbs/$id.png"
+        [ -s "$cache/$id.png" ] || cliphist decode "$id" > "$cache/$id.png"
+        printf '%s\0icon\x1f%s\x1e' "$text" "$cache/$id.png"
     else
-        printf '%s\t%s\n' "$id" "$text"
+        # First 3 non-blank lines, tabs as spaces, each cut to 160 chars.
+        [ -e "$cache/$id.txt" ] || cliphist decode "$id" | tr '\t\r\036' '   ' | grep -m3 '[^[:space:]]' | cut -c1-160 > "$cache/$id.txt"
+        printf '%s\x1e' "$(cat "$cache/$id.txt")"
     fi
-done <<<"$list" | fuzzel --dmenu --prompt 'clip  ' --line-height 72 --lines 8 --width 70) || exit 0
+done <<<"$list" | rofi -dmenu -i -sep $'\x1e' -format i -p 'clip') || exit 0
+[ -n "$i" ] || exit 0
 
-cliphist decode <<<"$pick" | wl-copy
+cliphist decode "${ids[i]}" | wl-copy
 # Paste it into the window that had focus (Ctrl+V; kitty is mapped to paste on Ctrl+V too).
-sleep 0.15  # give focus back to that window after fuzzel closes
+sleep 0.15  # give focus back to that window after rofi closes
 wtype -M ctrl v -m ctrl
 
-# Drop thumbnails of entries cliphist has since forgotten.
-cut -f1 <<<"$list" | sed 's/$/.png/' | sort > "$thumbs/.keep"
-ls "$thumbs" | grep '\.png$' | sort | comm -23 - "$thumbs/.keep" | sed "s|^|$thumbs/|" | xargs -r rm -f
+# Drop cached previews of entries cliphist has since forgotten.
+printf '%s\n' "${ids[@]}" | sed 's/$/.png/; p; s/png$/txt/' | sort > "$cache/.keep"
+ls "$cache" | grep -E '\.(png|txt)$' | sort | comm -23 - "$cache/.keep" | sed "s|^|$cache/|" | xargs -r rm -f

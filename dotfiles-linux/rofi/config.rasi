@@ -1,0 +1,28 @@
+// Rofi, used for the clipboard picker (hypr/scripts/clipboard.sh). Looks like fuzzel: same font, border and colours.
+configuration {
+    font: "MesloLGSDZ Nerd Font Propo 10";
+    show-icons: true;
+}
+
+// Colours: ~/.config/rofi/colors.rasi, written by hypr/scripts/theme.sh
+@import "colors.rasi"
+
+* {
+    background-color: transparent;
+    text-color: @fg;
+}
+window {
+    width: 60%;
+    background-color: @bg;
+    border: 2px;
+    border-color: @accent;
+    padding: 14px 20px;
+}
+mainbox  { spacing: 10px; children: [ inputbar, listview ]; }
+inputbar { spacing: 8px; children: [ prompt, entry ]; }
+prompt   { text-color: @accent; }
+listview { lines: 7; spacing: 4px; fixed-height: false; scrollbar: false; }
+element  { padding: 6px 10px; spacing: 12px; }
+element selected { background-color: @sel; }
+element-icon { size: 64px; }
+element-text { vertical-align: 0.5; highlight: bold; text-color: inherit; }

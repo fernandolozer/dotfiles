@@ -4,11 +4,11 @@
 #   theme.sh <id>       apply that theme and reload everything
 #   theme.sh --apply    write the current theme's files without reloading (Hyprland start, bootstrap.sh)
 # Generated files live outside the repo: ~/.config/hypr/theme/, waybar/colors.css + theme.jsonc, mako/colors,
-# fuzzel/colors.ini and kitty/theme.conf. The configs in the repo include them.
+# fuzzel/colors.ini, rofi/colors.rasi and kitty/theme.conf. The configs in the repo include them.
 set -euo pipefail
 themes="$(cd "$(dirname "$(readlink -f "$0")")/../../themes" && pwd)"
 state="$HOME/.config/hypr/theme"
-mkdir -p "$state" ~/.config/waybar ~/.config/mako ~/.config/fuzzel ~/.config/kitty
+mkdir -p "$state" ~/.config/waybar ~/.config/mako ~/.config/fuzzel ~/.config/rofi ~/.config/kitty
 
 current() { cat "$state/current" 2>/dev/null || echo kanagawa; }
 
@@ -85,6 +85,9 @@ selection-text=${fg}ff
 selection-match=${yellow}ff
 border=${accent}ff
 EOF
+
+    # Rofi (@import in rofi/config.rasi)
+    printf '* { bg: #%sf2; fg: #%s; accent: #%s; sel: #%s; }\n' "$bg" "$fg" "$accent" "$sel" > ~/.config/rofi/colors.rasi
 
     # kitty: its own full 16-colour version of the theme, or (kitty="" in the theme) one built from the palette.
     # Keep the old file if the export fails.

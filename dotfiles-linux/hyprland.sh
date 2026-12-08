@@ -16,7 +16,7 @@ sudo dnf copr enable -y lionheartp/Hyprland
 echo "Installing Hyprland and its desktop pieces..."
 sudo dnf install -y \
     hyprland hyprpolkitagent hypridle hyprlock hyprland-guiutils xdg-desktop-portal-hyprland \
-    waybar mako fuzzel kitty dolphin \
+    waybar mako fuzzel rofi kitty dolphin \
     network-manager-applet blueman pavucontrol libnotify \
     grim slurp satty wl-clipboard cliphist ImageMagick \
     brightnessctl playerctl wireplumber jq \
@@ -26,7 +26,7 @@ sudo dnf install -y \
 echo "Building the Hyprspace overview plugin (rebuilt by 'hyprpm update' after each Hyprland update)..."
 sudo dnf install -y cmake meson cpio pkgconf-pkg-config gcc-c++ git hyprland-devel
 hyprpm update
-hyprpm add https://github.com/KZDKM/Hyprspace
+hyprpm list | grep -q Hyprspace || hyprpm add https://github.com/KZDKM/Hyprspace  # add fails if it's already there
 hyprpm enable Hyprspace
 
 echo ""

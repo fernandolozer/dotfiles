@@ -77,6 +77,7 @@ link "$DOTFILES_DIR/waybar/config.jsonc"          "$HOME/.config/waybar/config.j
 link "$DOTFILES_DIR/waybar/style.css"             "$HOME/.config/waybar/style.css"
 link "$DOTFILES_DIR/mako/config"                  "$HOME/.config/mako/config"
 link "$DOTFILES_DIR/fuzzel/fuzzel.ini"            "$HOME/.config/fuzzel/fuzzel.ini"
+link "$DOTFILES_DIR/rofi/config.rasi"             "$HOME/.config/rofi/config.rasi"
 # Colour theme (switch with SUPER+SHIFT+Y): write the current one, Kanagawa on a fresh machine.
 "$DOTFILES_DIR/hypr/scripts/theme.sh" --apply
 

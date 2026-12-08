@@ -31,6 +31,7 @@ dotfiles-linux/
 ├── waybar/             # Waybar bar config + style → ~/.config/waybar
 ├── mako/               # Notification daemon config → ~/.config/mako
 ├── fuzzel/             # App launcher config → ~/.config/fuzzel
+├── rofi/               # Clipboard picker config → ~/.config/rofi
 ├── konsole/            # Konsole profile + Adwaita colours → ~/.local/share/konsole
 ├── kitty/              # kitty config → ~/.config/kitty
 ├── nvim/               # Neovim config → ~/.config/nvim
@@ -79,7 +80,7 @@ Run as your normal user. This symlinks all configs to their correct locations:
 | `konsole/` | `~/.local/share/konsole/` |
 | `kitty/` | `~/.config/kitty/` |
 | `hypr/` | `~/.config/hypr/` (`hyprland.lua`, `hypridle.conf`, `hyprlock.conf`, `hyprpaper.conf`, `hyprsunset.conf`, `scripts/`) |
-| `waybar/`, `mako/`, `fuzzel/` | `~/.config/<name>/` |
+| `waybar/`, `mako/`, `fuzzel/`, `rofi/` | `~/.config/<name>/` |
 | `nvim/` | `~/.config/nvim/` |
 | `yazi/` | `~/.config/yazi/` |
 | `zshrc.zsh` | sourced from `~/.zshrc` |
@@ -99,7 +100,7 @@ Fedora Light / Breeze Light with the accent colour from the wallpaper, Papirus i
 
 ```bash
 ./hyprland.sh       # enables COPR lionheartp/Hyprland, installs Hyprland + bar, notifications, launcher, lock/idle, screenshot tools
-./bootstrap.sh      # (re)link hypr/, waybar/, mako/, fuzzel/
+./bootstrap.sh      # (re)link hypr/, waybar/, mako/, fuzzel/, rofi/
 ```
 
 Hyprland 0.57+ uses a **Lua** config (`hypr/hyprland.lua`), so Fedora's own (older) package won't read it — hence the COPR. Log out and pick **Hyprland** on the login screen; KDE stays available. Press `SUPER + K` for all shortcuts. `SUPER + SHIFT + W` picks a wallpaper from `~/Pictures/Wallpapers` and Fedora's backgrounds. `SUPER + SHIFT + Y` picks a colour theme (19 of them: Kanagawa, Catppuccin, Tokyo Night, Gruvbox, Nord, Rosé Pine, Everforest, JetBrains Dark/Darcula/Light, Dracula, One Dark, GitHub, Monokai, Ayu Mirage, Solarized) and recolours window borders, Waybar, Mako, Fuzzel, the lock screen, kitty and GTK apps at once. To add a theme, copy a file in `themes/` and change the colours; `hypr/scripts/theme.sh` writes the generated colour files outside the repo. On login it autostarts Waybar, Mako, hypridle, the polkit agent, tray applets, clipboard history, the wallpaper (hyprpaper), night light from 20:00 (hyprsunset), volume/brightness popups (SwayOSD) and USB auto-mount (udiskie), then Slack, Chrome, Firefox and kitty (edit the `AUTOSTART` block in `hyprland.lua`). Use **nwg-look** for GTK theme/cursor settings.

@@ -265,3 +265,4 @@ hl.window_rule({ name = "solo-no-border",       match = { float = false, workspa
 hl.window_rule({ name = "solo-max-no-border",   match = { float = false, workspace = "f[1]" },   border_size = 0 })
 hl.layer_rule({ name = "blur-waybar",  match = { namespace = "waybar" },   blur = true })
 hl.layer_rule({ name = "blur-launcher", match = { namespace = "launcher" }, blur = true })
+hl.layer_rule({ name = "blur-rofi",     match = { namespace = "rofi" },     blur = true })
