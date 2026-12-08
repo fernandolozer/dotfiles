@@ -106,6 +106,7 @@ hl.config({
     cursor = { no_hardware_cursors = true },
     input = {
         kb_layout    = "us",
+        kb_variant   = "intl",
         follow_mouse = 1,
         sensitivity  = 0,
         repeat_rate  = 40,
@@ -172,6 +173,8 @@ bind(M .. " + C",         run(scripts .. "/calc.sh"), "Calculator (Enter on empt
 bind(M .. " + PERIOD",    run(scripts .. "/emoji.sh"), "Emoji picker")
 bind(M .. " + N",         run(scripts .. "/notifications.sh"), "Notification history (copies the text)")
 bind(M .. " + SHIFT + N", run("makoctl restore"), "Show the last dismissed notification again")
+bind(M .. " + CTRL + N",  run("makoctl invoke"), "Open the newest notification in its app (like clicking it)")
+bind(M .. " + ALT + N",   run("makoctl dismiss -a"), "Dismiss all notifications on screen")
 
 -- Session
 bind(M .. " + ESCAPE",    run(scripts .. "/power-menu.sh"), "Power menu")
