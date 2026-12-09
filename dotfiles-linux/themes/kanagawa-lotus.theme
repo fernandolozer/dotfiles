@@ -1,0 +1,4 @@
+# Kanagawa Lotus (light). kitty has no Lotus theme, so kitty colours are built from this palette.
+name="Kanagawa Lotus"     mode=light kitty=""  accent=cc6d00
+bg=f2ecbc bg_alt=e5ddb0 fg=545464 dim=8a8980 sel=c9cbd1
+blue=4d699b violet=624c83 green=6f894e yellow=77713f orange=cc6d00 red=c84053 cyan=597b75

@@ -1,0 +1,4 @@
+# Melange dark. kitty has no Melange theme, so kitty colours are built from this palette.
+name="Melange"            mode=dark  kitty=""  accent=e49b5d
+bg=292522 bg_alt=34302c fg=ece1d7 dim=867462 sel=403a36
+blue=a3a9ce violet=cf9bc2 green=85b695 yellow=ebc06d orange=e49b5d red=d47766 cyan=89b3b6

@@ -1,0 +1,3 @@
+name="Zenburn"            mode=dark  kitty="Zenburn"  accent=f0dfaf
+bg=3f3f3f bg_alt=4f4f4f fg=dcdccc dim=709080 sel=5f5f5f
+blue=8cd0d3 violet=dc8cc3 green=7f9f7f yellow=f0dfaf orange=dfaf8f red=cc9393
