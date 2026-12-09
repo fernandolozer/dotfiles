@@ -6,7 +6,7 @@
   "spacing": 0,
   "modules-left": ["custom/logo", "hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
-  "modules-right": ["cpu", "memory", "temperature", "disk", "network", "bluetooth", "pulseaudio", "battery", "tray"],
+  "modules-right": ["privacy", "mpris", "cpu", "memory", "temperature", "disk", "network", "bluetooth", "idle_inhibitor", "pulseaudio", "battery", "tray"],
 
   "custom/logo": {
     "format": "",
@@ -26,6 +26,19 @@
     "format": "{:%a %d %b  %H:%M}",
     "tooltip-format": "<tt>{calendar}</tt>",
     "calendar": { "mode": "month" }
+  },
+  "privacy": {
+    "icon-size": 14,
+    "modules": [
+      { "type": "screenshare" },
+      { "type": "audio-in" }
+    ]
+  },
+  "mpris": {
+    "format": "{status_icon} {dynamic}",
+    "dynamic-order": ["artist", "title"],
+    "dynamic-len": 40,
+    "status-icons": { "playing": "󰐊", "paused": "󰏤", "stopped": "󰓛" }
   },
   "cpu": {
     "interval": 2,
@@ -65,6 +78,12 @@
     "format-connected": "󰂱 {num_connections}",
     "tooltip-format-connected": "{device_enumerate}",
     "on-click": "blueman-manager"
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": { "activated": "󰅶", "deactivated": "󰾪" },
+    "tooltip-format-activated": "Staying awake",
+    "tooltip-format-deactivated": "Idle allowed"
   },
   "pulseaudio": {
     "format": "{icon} {volume}%",

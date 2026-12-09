@@ -29,14 +29,19 @@ window#waybar {
 #window { color: @dim; padding-left: 12px; }
 #clock  { color: @fg; font-weight: bold; }
 
-#cpu, #memory, #temperature, #disk, #network, #bluetooth, #pulseaudio, #battery, #tray {
+#privacy, #mpris, #cpu, #memory, #temperature, #disk, #network, #bluetooth, #idle_inhibitor, #pulseaudio, #battery, #tray {
   padding: 0 9px;
 }
+#privacy     { color: @red; }
+#mpris       { color: @dim; }
+#mpris.playing { color: @fg; }
 #cpu         { color: @blue; }
 #memory      { color: @violet; }
 #temperature { color: @orange; }
 #disk        { color: @green; }
 #network, #bluetooth { color: @fg; }
+#idle_inhibitor { color: @dim; }
+#idle_inhibitor.activated { color: @yellow; }
 #pulseaudio  { color: @yellow; }
 #battery     { color: @green; padding-right: 12px; }
 
