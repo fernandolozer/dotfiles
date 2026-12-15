@@ -258,6 +258,7 @@ hl.window_rule({
     float = true, size = "900 600", center = true,
 })
 hl.window_rule({ name = "float-satty", match = { class = "^(com.gabm.satty)$" }, float = true, size = "2000 1200", center = true })
+hl.window_rule({ name = "float-worldclock", match = { class = "^(worldclock)$" }, float = true, size = "640 360", center = true })
 hl.window_rule({ name = "tile-chrome-meet", match = { class = "^(google-chrome)$", title = "^Meet" }, tile = true })
 hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
 hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })

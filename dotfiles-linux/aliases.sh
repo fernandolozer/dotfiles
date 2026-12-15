@@ -20,6 +20,7 @@ alias docs="cd ~/Documents && lsd"
 alias dl="cd ~/Downloads && lsd "
 alias dp="cd ~/snappcar && lsd"
 alias dt="cd ~/snappcar/dotnet"
+alias d="cd /mnt/Data/"
 
 
 # Create a new directory and enter it

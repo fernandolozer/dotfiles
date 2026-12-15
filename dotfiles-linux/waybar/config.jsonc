@@ -25,7 +25,8 @@
   "clock": {
     "format": "{:%a %d %b  %H:%M}",
     "tooltip-format": "<tt>{calendar}</tt>",
-    "calendar": { "mode": "month" }
+    "calendar": { "mode": "month" },
+    "on-click": "pkill -f \"^kitty --class worldclock\" || kitty --class worldclock ~/.config/waybar/worldclock.sh"
   },
   "privacy": {
     "icon-size": 14,

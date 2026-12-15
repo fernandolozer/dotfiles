@@ -75,6 +75,7 @@ fi
 link "$DOTFILES_DIR/dbus/org.freedesktop.secrets.service" "$HOME/.local/share/dbus-1/services/org.freedesktop.secrets.service"  # KDE wallet answers password requests, not gnome-keyring
 link "$DOTFILES_DIR/waybar/config.jsonc"          "$HOME/.config/waybar/config.jsonc"
 link "$DOTFILES_DIR/waybar/style.css"             "$HOME/.config/waybar/style.css"
+link "$DOTFILES_DIR/waybar/worldclock.sh"         "$HOME/.config/waybar/worldclock.sh"
 link "$DOTFILES_DIR/mako/config"                  "$HOME/.config/mako/config"
 link "$DOTFILES_DIR/fuzzel/fuzzel.ini"            "$HOME/.config/fuzzel/fuzzel.ini"
 link "$DOTFILES_DIR/rofi/config.rasi"             "$HOME/.config/rofi/config.rasi"
